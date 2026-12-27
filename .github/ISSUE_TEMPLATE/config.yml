@@ -1,5 +1,1 @@
 blank_issues_enabled: false
-contact_links:
-  - name: Report a security problem privately
-    url: https://github.com/narthanaj/ai-zero-to-hero/security/advisories/new
-    about: Dangerous advice in a skill, or a flaw in the scripts. Please do not open a public issue.
