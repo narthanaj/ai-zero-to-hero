@@ -8,7 +8,7 @@ A pack of 19 agent skills for AI development: building AI systems, and building 
 
 **Shape of `SKILL.md`**, 2 to 6 KB:
 
-1. Frontmatter: `name` (same as the folder), `description` (at most 300 characters), and `disable-model-invocation: true` for user-invoked skills. Optional: `argument-hint`.
+1. Frontmatter: `name` (same as the folder), `description` (at most 300 characters), and `disable-model-invocation: true` for user-invoked skills. Those also need `agents/openai.yaml` with `allow_implicit_invocation: false`, which is how Codex reads the same rule. Optional: `argument-hint`.
 2. One or two sentences: the outcome, and the failure this skill prevents.
 3. **A short path**: one or two sentences saying when the full steps are not worth it, what to do instead, and which steps are skipped.
 4. Numbered steps. Each ends with **Done when**, a condition another person could verify (they need not perform it). It must be reachable on every path the skill allows, including "skipped, with a reason" and "could not run". An early exit names the step it goes to.

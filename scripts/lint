@@ -62,6 +62,11 @@ for d in sorted(p for p in (ROOT / "skills").glob("*") if p.is_dir()):
         errors.append(f"{rel}: invocation does not match the call graph in AGENTS.md")
     if d.name in MODEL_INVOKED and "Use when" not in desc:
         errors.append(f"{rel}: model-invoked description needs 'Use when'")
+    codex = d / "agents/openai.yaml"  # Codex's own switch for skills only the user may start
+    codex_user_only = codex.exists() and bool(
+        re.search(r"^policy:\n(?:  .*\n)*?  allow_implicit_invocation: false$", codex.read_text(), re.M))
+    if codex_user_only != user_only:
+        errors.append(f"{rel}: agents/openai.yaml and disable-model-invocation disagree")
     size = len(text.encode())
     if size > 10_000:
         errors.append(f"{rel}: {size} bytes, limit 10000")

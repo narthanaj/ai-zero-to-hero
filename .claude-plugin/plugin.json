@@ -1,6 +1,6 @@
 {
   "name": "ai-zero-to-hero",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Skills for AI development from zero to expert: building AI systems, and building software with AI.",
   "license": "MIT",
   "keywords": [
@@ -37,5 +37,5 @@
     "name": "narthanaj",
     "url": "https://github.com/narthanaj"
   },
-  "repository": "https://github.com/narthanaj/ai-zero-to-hero"
+  "repository": "https://github.com/narthanaj/ai-zero-to-hero-skills"
 }

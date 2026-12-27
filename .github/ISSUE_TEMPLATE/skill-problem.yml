@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Remove private code, customer data and keys before posting. For a security problem, use the [private form](https://github.com/narthanaj/ai-zero-to-hero/security/advisories/new) instead.
+        Remove private code, customer data and keys before posting. For a security problem, use the [private form](https://github.com/narthanaj/ai-zero-to-hero-skills/security/advisories/new) instead.
   - type: input
     id: skill
     attributes:
