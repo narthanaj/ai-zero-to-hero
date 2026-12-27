@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2 (2026-12-28)
+
+- Redesigned README with a banner, quick start, grouped skill tables and a flow diagram. The skills and installer are unchanged.
+
 ## 0.4.1 (2026-12-28)
 
 - First version published to npm by GitHub Actions. The skills and installer are unchanged.

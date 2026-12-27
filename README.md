@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="AI Zero to Hero Skills: 19 agent skills for building AI, and building with AI" width="100%">
+<img src="https://raw.githubusercontent.com/narthanaj/ai-zero-to-hero-skills/main/docs/assets/banner.svg" alt="AI Zero to Hero Skills: 19 agent skills for building AI, and building with AI" width="100%">
 
-[![npm](docs/assets/npm.svg)](https://www.npmjs.com/package/ai-zero-to-hero)
+[![npm](https://raw.githubusercontent.com/narthanaj/ai-zero-to-hero-skills/main/docs/assets/npm.svg)](https://www.npmjs.com/package/ai-zero-to-hero)
 [![Check](https://github.com/narthanaj/ai-zero-to-hero-skills/actions/workflows/check.yml/badge.svg)](https://github.com/narthanaj/ai-zero-to-hero-skills/actions/workflows/check.yml)
-[![License: MIT](docs/assets/license.svg)](LICENSE)
+[![License: MIT](https://raw.githubusercontent.com/narthanaj/ai-zero-to-hero-skills/main/docs/assets/license.svg)](LICENSE)
 
 **For Claude Code, Codex, Cursor, GitHub Copilot and [many more](installer/agents.mjs)**
 
