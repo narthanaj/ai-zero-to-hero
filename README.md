@@ -159,7 +159,7 @@ A sourced rule is not proof that a skill built from it helps.
 
 ## Status
 
-Version 0.4.0. The tests below ran on 0.1.0 and 0.2.0; later versions change installation, not the steps in the skills. The installer is tested on Windows, macOS and Linux, which shows that files land in the right folders, not that every tool runs the skills well. Every skill was compared with Claude Code working without the pack, on one to three questions each, 3 runs per side. The full numbers, misses and limits are in [evals/RESULTS.md](evals/RESULTS.md).
+Version 0.4.1. The tests below ran on 0.1.0 and 0.2.0; later versions change installation, not the steps in the skills. The installer is tested on Windows, macOS and Linux, which shows that files land in the right folders, not that every tool runs the skills well. Every skill was compared with Claude Code working without the pack, on one to three questions each, 3 runs per side. The full numbers, misses and limits are in [evals/RESULTS.md](evals/RESULTS.md).
 
 - **Improved the answers in at least one test (11):** `learn-ai-dev`, `ship-llm-feature`, `prepare-dataset`, `build-agent`, `build-evals`, `delegate-with-proof`, and by small margins that could be chance, `engineer-context`, `error-analysis`, `maintain-with-agents`, `choose-approach` and `agent-ready-repo`.
 - **No measured gain (8):** `build-retrieval`, `operate-ai-system`, `post-train-model`, `release-ai-change`, `run-ml-experiment`, `secure-agent`, `serve-model` and `ask-ai-hero`. In most of these tests Claude already met every criterion without the pack.
