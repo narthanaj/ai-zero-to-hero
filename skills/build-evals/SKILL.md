@@ -1,6 +1,6 @@
 ---
 name: build-evals
-description: Builds a runnable eval suite with proven graders and calibrated LLM judges. Use when writing evals, graders or judges for known or expected failures of an LLM feature or agent, building an agent benchmark, choosing between LLMs or prompts, or deciding whether a score difference is noise.
+description: Builds eval suites with proven graders and calibrated LLM judges. Use when writing evals or a judge for known failures, asking whether a judge can be trusted, asking whether one prompt or LLM really beats another on test results, or building an agent benchmark.
 ---
 
 # Build evals

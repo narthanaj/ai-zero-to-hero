@@ -1,6 +1,6 @@
 ---
 name: secure-agent
-description: Puts agent security in enforced code instead of prompts or filters. Use when an LLM agent reads untrusted content, gains a tool, permission or secret, or needs injection testing; when sandboxing a coding agent; or when vetting a package, skill or MCP server.
+description: Puts agent security in enforced code, not prompts or filters. Use when asked if an LLM agent is safe to launch, when one reads untrusted content or gains a tool, permission or secret, when sandboxing a coding agent, or when vetting a package, skill or MCP server.
 ---
 
 # Secure an agent

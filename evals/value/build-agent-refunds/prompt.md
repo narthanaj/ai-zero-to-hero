@@ -1,6 +1,6 @@
 ---
 name: value-build-agent-refunds
-tags: [value, build-agent]
+tags: [value, round-1, build-agent]
 max_turns: 25
 timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill]

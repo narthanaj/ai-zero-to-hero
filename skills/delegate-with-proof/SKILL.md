@@ -1,6 +1,6 @@
 ---
 name: delegate-with-proof
-description: Makes agent-written code arrive with evidence that it works. Use when handing coding work to an agent or subagent, carrying out such a handoff, checking an agent's "done" claim, running coding agents in parallel, or leaving one unattended.
+description: Makes agent-written code arrive with evidence that it works. Use when writing a handoff for a coding agent or subagent, before believing or merging work an agent says is done, when running coding agents in parallel, or when leaving one unattended.
 ---
 
 # Delegate with proof

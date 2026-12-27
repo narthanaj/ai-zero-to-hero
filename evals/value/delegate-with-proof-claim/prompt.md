@@ -1,6 +1,6 @@
 ---
 name: value-delegate-with-proof-claim
-tags: [value, delegate-with-proof]
+tags: [value, round-1, delegate-with-proof]
 max_turns: 25
 timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill]

@@ -1,6 +1,6 @@
 ---
 name: value-run-ml-experiment-churn
-tags: [value, run-ml-experiment]
+tags: [value, round-1, run-ml-experiment]
 max_turns: 25
 timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill]

@@ -86,13 +86,13 @@ For model work:
 
 ## Evidence and its limits
 
-The rules draw on 577 findings across 28 topics in [docs/research](docs/research), collected in December 2026 from papers, official docs, course material, vendor posts and practitioner writing. Each finding lists its source. A sample was fact-checked, and each finding carries the result:
+The rules draw on 578 findings across 28 topics in [docs/research](docs/research), collected in December 2026 from papers, official docs, course material, vendor posts and practitioner writing. Each finding lists its source. A sample was fact-checked, and each finding carries the result:
 
 | Status | Findings |
 |---|---|
-| Confirmed | 215 |
+| Confirmed | 217 |
 | Corrected | 39 |
-| Unverifiable | 5 |
+| Unverifiable | 4 |
 | Not checked | 318 |
 
 Know the limits:
@@ -108,7 +108,13 @@ A sourced rule is not proof that a skill built from it helps.
 
 ## Status
 
-Version 0.1.0. **No skill has been evaluated against a no-skill baseline yet**, so there is no evidence that using this pack gives better results than using Claude Code without it. Treat every skill as untested.
+Version 0.1.0. Every skill was compared with Claude Code working without the pack, on one or two questions each, 3 runs per side. The full numbers, misses and limits are in [evals/RESULTS.md](evals/RESULTS.md).
+
+- **Improved the answers in at least one test (10):** `learn-ai-dev`, `ship-llm-feature`, `prepare-dataset`, `build-agent`, `build-evals`, `delegate-with-proof`, and by small margins that could be chance, `error-analysis`, `maintain-with-agents`, `choose-approach` and `agent-ready-repo`.
+- **No measured gain (8):** `build-retrieval`, `operate-ai-system`, `post-train-model`, `release-ai-change`, `run-ml-experiment`, `secure-agent`, `serve-model` and `ask-ai-hero`. In most of these tests Claude already met every criterion without the pack.
+- **Starting on their own:** the skills started in 25 of 28 cases where they should, and stayed quiet in all 21 near-misses. If one does not start, type its name.
+
+These are small tests of single answers, scored against criteria the author wrote. They say nothing yet about long sessions or real projects.
 
 Contributors should read [AGENTS.md](AGENTS.md) and run `scripts/lint` after every change.
 

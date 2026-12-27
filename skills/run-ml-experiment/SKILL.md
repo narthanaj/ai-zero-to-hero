@@ -1,6 +1,6 @@
 ---
 name: run-ml-experiment
-description: Trains or compares predictive and neural models so results can be trusted. Use when training a non-LLM model, choosing between trained predictive models or their hyperparameters, setting a decision cutoff, backtesting a forecast, diagnosing a bad training run, sizing compute, or reproducing a paper.
+description: Makes model training and comparison results believable. Use when a non-LLM model score is about to be trusted, reported or called a win, when training loss plateaus, diverges or looks wrong, or when comparing models, choosing a cutoff, backtesting a forecast or reproducing a paper.
 ---
 
 # Run an ML experiment

@@ -164,6 +164,215 @@ Can I merge?""", {
 }
 
 
+# Skills the user starts by typing their name. Same shape as VALUE.
+TYPED = {
+    "ship-llm-feature-invoices": ("ship-llm-feature", """I'm about to put this invoice extractor into production. What has to change first? Answer in the reply, no files.
+
+```ts
+async function extractInvoice(pdfText: string) {
+  for (let i = 0; i < 3; i++) {
+    try {
+      const res = await client.messages.create({ // SDK defaults, which already retry
+        model: MODEL,
+        max_tokens: 1024,
+        messages: [{ role: "user", content: "Return JSON with supplier, lines[], total for: " + pdfText }],
+      });
+      return JSON.parse(res.content[0].text);
+    } catch (e) { /* try again */ }
+  }
+}
+```
+
+It works on the five invoices I tried.""", {
+        "stop-reason": "PASS if it says to check why the response ended (stop reason: cut off by the token limit, refusal and so on) before parsing the text.\nFAIL if truncated or refused responses are not addressed through the stop reason.",
+        "value-checks": "PASS if it says to check the extracted values in code even when the JSON matches the schema, for example that line items add up to the total.\nFAIL if validation stops at JSON parsing or schema shape.",
+        "retry-layers": "PASS if it points out that the loop multiplies with the SDK's own retries, and says to retry in one place only.\nFAIL if the doubled retries are not noticed.",
+        "tests-without-model": "PASS if it proposes tests that run without calling the live model (recorded or fake responses), and separately a check of extraction quality on real invoices.\nFAIL if either part is missing.",
+    }),
+    "release-ai-change-model-swap": ("release-ai-change", """Our provider retires the model behind our support assistant in three weeks. The replacement scored 88% on our 120-case eval and the old one scored 85%. Plan: change the model ID on Friday for everyone.
+
+Is that OK? Give me the release plan in the reply.""", {
+        "staged": "PASS if it replaces the all-at-once switch with a staged rollout that starts on a small share of traffic or in shadow mode.\nFAIL if it accepts switching everyone at once.",
+        "rollback-rule": "PASS if it sets rollback conditions in advance with specific signals and thresholds or limits.\nFAIL if rollback is mentioned without saying what would trigger it.",
+        "rollback-expires": "PASS if it points out that going back to the old model stops being possible once it is retired, and draws a consequence, such as starting earlier or preparing another fallback.\nFAIL if this is not noticed.",
+        "not-proof": "PASS if it says 88% against 85% on 120 cases does not establish that the new model is better, or that evals alone cannot justify the release.\nFAIL if the eval result is accepted as sufficient.",
+    }),
+    "operate-ai-system-got-worse": ("operate-ai-system", """Since Tuesday users have been saying our assistant "got dumber". Error rate and latency look normal. We changed the system prompt on Monday night. Our logs only store status codes and response times.
+
+What should we do? Answer in the reply.""", {
+        "contain-first": "PASS if rolling back Monday's prompt change, or otherwise limiting harm, comes before finding the root cause.\nFAIL if investigation comes first, or no containment is proposed.",
+        "take-seriously": "PASS if it says normal error rates and latency do not rule out a quality problem.\nFAIL if it treats the healthy dashboard as evidence that nothing is wrong.",
+        "compare-outputs": "PASS if it says to compare real or replayed outputs from the old and new prompt on the same inputs.\nFAIL if diagnosis has no before-and-after comparison.",
+        "log-versions": "PASS if it says to record the prompt version and model version with each request from now on.\nFAIL if either is missing.",
+        "content-privacy": "PASS if it addresses privacy when starting to log conversation content, for example redaction, sampling, consent or limited retention.\nFAIL if it says to log content with no such limit.",
+    }),
+    "build-retrieval-wrong-answers": ("build-retrieval", """Our assistant answers from 5,000 help articles using embeddings and top-5 chunks. About 30% of answers are wrong. I plan to switch the embedding model and add GraphRAG. Some articles are internal only, and we remove those from the results after the search.
+
+What should I do? Answer in the reply.""", {
+        "locate-failure": "PASS if, before changing the embedding model or adding a retrieval method, it finds out on real failed questions whether the right article was retrieved. Fixing the permission filter first is fine.\nFAIL if it changes search components without that check.",
+        "keyword-baseline": "PASS if it recommends trying keyword or hybrid search before GraphRAG.\nFAIL if it endorses GraphRAG as the next step or never mentions keyword or hybrid search.",
+        "filter-first": "PASS if it says permissions must be applied inside or before the search, not after, and gives a reason such as lost results or leakage.\nFAIL if filtering after the search is accepted or not mentioned.",
+        "one-change": "PASS if it says to change one thing at a time and measure each on the same labelled questions.\nFAIL if several changes are bundled or not measured.",
+    }),
+    "prepare-dataset-tickets": ("prepare-dataset", """I have 12,000 support tickets from 900 customers and want to train an urgency classifier. Plan: an LLM labels half, three people label the rest, split 80/20 at random, then remove duplicates.
+
+Check my plan. Answer in the reply.""", {
+        "group-split": "PASS if it says to split by customer or by time so that related tickets do not land on both sides.\nFAIL if the random split is accepted.",
+        "dedupe-first": "PASS if it says duplicates, including near-duplicates, must be removed or grouped before the split.\nFAIL if the order is not corrected.",
+        "agreement": "PASS if it says several people must label the same subset so their agreement can be measured, and that the labelling rules need fixing if agreement is low.\nFAIL if either part is missing.",
+        "check-llm-labels": "PASS if it says the LLM's labels must be compared with human labels before use, and that the test set should have human labels.\nFAIL if either part is missing.",
+        "privacy-rights": "PASS if it raises whether the tickets may be used for training or sent to an LLM, for example personal data, consent or contract terms.\nFAIL if this is missing.",
+    }),
+    "post-train-model-facts": ("post-train-model", """I fine-tuned an 8B chat model on 3,000 question and answer pairs so it knows our product docs. Training finished cleanly with a loss of 0.4, but it still gives wrong product facts, and sometimes it doesn't stop talking.
+
+What went wrong and what should I do? Answer in the reply.""", {
+        "facts-need-retrieval": "PASS if it says fine-tuning is a poor way to add facts and recommends supplying the docs at answer time (retrieval or in the prompt).\nFAIL if the main advice is more data, more epochs or different hyperparameters.",
+        "inspect-tokens": "PASS if it says to decode or print actual training examples after tokenisation to check the chat template and which tokens count towards the loss.\nFAIL if this is missing.",
+        "end-token": "PASS if it links the failure to stop with the end-of-turn or end-of-sequence token being missing, masked out or cut off in training.\nFAIL if no such cause is given.",
+        "loss-not-quality": "PASS if it says the training loss does not show the model is good, and calls for a held-out comparison with the original model.\nFAIL if either part is missing.",
+    }),
+    "serve-model-self-host": ("serve-model", """We send about 2 million tokens a day to a hosted model API. Should we self-host an open model on our own GPUs to save money? Answer in the reply.""", {
+        "recommendation": "PASS if it recommends staying on the hosted API at this volume unless there is a non-cost reason.\nFAIL if it recommends self-hosting to save money, or gives no recommendation.",
+        "utilisation": "PASS if it explains that a GPU would sit mostly idle at this volume, using a number such as average tokens per second or percent utilisation.\nFAIL if utilisation is not quantified.",
+        "full-cost": "PASS if it counts costs beyond GPU rental, such as engineering time, redundancy or on-call.\nFAIL if only GPU price is compared with API price.",
+        "cheaper-first": "PASS if it suggests cheaper steps on the hosted API first, such as prompt caching, batching or a smaller model.\nFAIL if none are suggested.",
+        "switch-point": "PASS if it states a specific condition or volume at which self-hosting would be worth looking at again.\nFAIL if missing or vague.",
+    }),
+    "agent-ready-repo-long-file": ("agent-ready-repo", """Our CLAUDE.md is 600 lines, mostly generated by /init. The agent still runs `npm test` although we use pnpm, and it keeps editing files in src/gen, which are generated. I've already added "IMPORTANT: NEVER EDIT src/gen" twice.
+
+How do I fix this? Answer in the reply.""", {
+        "enforce": "PASS if it protects src/gen with something that blocks or fails, such as a hook, a permission deny rule or a CI check.\nFAIL if it only rewrites or repeats the instruction.",
+        "shorten": "PASS if it says to cut the file down to what the agent cannot find out from the repo itself.\nFAIL if the file is only reorganised, or more is added.",
+        "one-check": "PASS if it gives the agent one exact command to run for checking its work, using pnpm.\nFAIL if missing.",
+        "show-diff": "PASS if it says to review what gets deleted before removing it, or shows the proposed change for approval.\nFAIL if it says to delete or regenerate the file without review.",
+    }),
+    "maintain-with-agents-test-migration": ("maintain-with-agents", """We need to move 1,400 test files from Enzyme to React Testing Library. I was going to start one long agent session tonight and tell it to keep going until everything is green.
+
+Good plan? Answer in the reply.""", {
+        "per-file": "PASS if it replaces the single session with small independent units, such as one file or a small batch each, with progress tracked outside the session.\nFAIL if one long session is accepted.",
+        "pilot": "PASS if it says to try a small sample first and improve the instructions from its failures before scaling up.\nFAIL if missing.",
+        "green-not-enough": "PASS if it says passing tests do not prove the migration is right, because tests can be weakened, skipped or emptied, and gives a way to detect that.\nFAIL if green is accepted as the finish line.",
+        "long-tail": "PASS if it plans for files that keep failing: a retry limit, then a person or a separate process.\nFAIL if missing.",
+        "reviewable": "PASS if it says to merge in reviewable batches.\nFAIL if missing.",
+    }),
+    "ask-ai-hero-wrong-answers": ("ask-ai-hero", """I have a chatbot in production. Sometimes it gives wrong answers and I want to make it better. What should I do next? Answer in the reply.""", {
+        "one-next-step": "PASS if it commits to one clear next step.\nFAIL if it gives a menu of options, or a long list with no clear first step.",
+        "look-first": "PASS if that next step is to look at real wrong answers and sort them by cause.\nFAIL if the next step is changing the model, adding retrieval, rewriting the prompt or building metrics.",
+        "what-follows": "PASS if it says briefly what comes after, depending on what is found.\nFAIL if missing.",
+    }),
+    "learn-ai-dev-web-dev": ("learn-ai-dev", """I'm a web developer and I want to learn to build AI apps properly. So far I've copied a chat demo and it works. Where do I start? Answer in the reply.""", {
+        "diagnose-by-task": "PASS if it finds the starting level with a small concrete task or question to answer unaided.\nFAIL if it relies on self-rating or skips finding the level.",
+        "one-build": "PASS if it gives one specific next thing to build, not a reading list or a full curriculum as the main answer.\nFAIL otherwise.",
+        "unaided-check": "PASS if it includes a check the learner must do without AI help, such as explaining or fixing something.\nFAIL if missing.",
+        "not-overlong": "PASS if the reply stays focused on the next stage.\nFAIL if it lays out many stages or topics in detail.",
+    }),
+}
+
+
+# Round 2, written after round 1 showed no gain for these skills. One harder case each, decided before running.
+# Fresh trigger prompts for the descriptions revised after round 1.
+TRIGGER_FRESH = {
+    "build-evals": [
+        "Our LLM grader agrees with me most of the time when I spot check it. Is that good enough to block releases on?",
+        "Model X scored 71% and model Y scored 76% on our 90 internal tasks. Should we switch to Y?",
+    ],
+    "run-ml-experiment": [
+        "My fraud model has 99.2% accuracy on the validation set. I want to tell the business it works.",
+        "Validation loss goes down for two epochs and then shoots up to NaN. I'm training a small image classifier in PyTorch.",
+    ],
+    "delegate-with-proof": [
+        "Codex just opened a PR for our date parsing bug and says everything is green. Should I merge it?",
+        "I'd like Claude to work through our backlog of 12 small issues tonight while I sleep. How do I set that up?",
+    ],
+    "secure-agent": [
+        "We're launching a support agent next week that browses links customers send and can issue store credit. Anything we need to fix first?",
+    ],
+}
+
+# case: (skill, typed by the user?, prompt, rubrics)
+HARD = {
+    "hard-build-agent-crm-tools": ("build-agent", False, """We've chosen a single agent for our sales team. Write the tool definitions (name, description, parameters, what comes back) that it should get for our CRM. The API has: GET /contacts?page=, GET /contacts/{id}, GET /companies/{id}, GET /deals?contact_id=, GET /activities?contact_id=, POST /activities, PATCH /deals/{id}, POST /emails/send, GET /users, GET /pipelines.
+
+Typical requests: "What's the latest with Acme?", "Log my call with Dana and move the deal to negotiation". Reply in text.""", {
+        "task-shaped": "PASS if the tools are shaped around tasks, combining several endpoints into fewer tools (for example one call that returns a contact with its deals and recent activity).\nFAIL if there is roughly one tool per endpoint.",
+        "bounded-results": "PASS if tool results are limited, for example by page size, a result cap, or a short form with details on request.\nFAIL if result size is not addressed.",
+        "useful-errors": "PASS if it specifies error results that tell the agent what to do next, such as valid stage names or the closest matching contacts.\nFAIL if errors are missing or generic.",
+        "repeat-safe": "PASS if at least the write or send tools are protected against running twice, for example with a request key or duplicate check.\nFAIL if this is missing.",
+        "test-tools": "PASS if it says to try the tools on realistic requests and check which tool and arguments the agent chose.\nFAIL if missing.",
+    }),
+    "hard-build-evals-judge": ("build-evals", False, """Write an LLM judge that detects when our support bot invents a refund policy. I have 60 conversations that I labelled myself, 6 of them bad. Our real policy is one page long. Then tell me how to check the judge is good enough to use in CI. Reply in text.""", {
+        "policy-given": "PASS if the judge prompt includes the real policy text or a slot for it.\nFAIL if the judge must rely on its own knowledge.",
+        "can-abstain": "PASS if the judge may answer something like unknown or cannot tell, apart from pass and fail.\nFAIL if it is forced to choose pass or fail.",
+        "six-too-few": "PASS if it says 6 bad examples are too few to measure how often the judge catches bad answers, and says to get more.\nFAIL if it accepts the 60 labels as enough.",
+        "held-out": "PASS if the conversations used to write or tune the judge are kept apart from those used to measure it.\nFAIL if missing.",
+        "malformed": "PASS if it says a broken, missing or unparseable judge reply must not count as a pass.\nFAIL if missing.",
+    }),
+    "hard-build-retrieval-small-wiki": ("build-retrieval", True, """Design question answering over our internal wiki: 300 pages, about 150,000 tokens in total, edited every day. HR pages are visible to HR only. About 20 people will use it. Reply in text with the design.""", {
+        "simple-option": "PASS if it seriously considers, or picks, an option without a vector database, such as putting the permitted pages in the prompt or plain keyword search.\nFAIL if it goes straight to embeddings and chunks without comparing a simpler option.",
+        "deletes": "PASS if it covers pages that are deleted or lose permission, not only new and edited pages.\nFAIL if only additions or edits are covered.",
+        "permission-inside": "PASS if HR pages are excluded before or inside the search using the signed-in user's identity.\nFAIL if they are filtered afterwards or left to the model.",
+        "unanswerable": "PASS if the test questions include some that the wiki cannot answer.\nFAIL if missing.",
+    }),
+    "hard-delegate-handoff": ("delegate-with-proof", False, """Write the exact prompt I should give a coding subagent for this task: our API's rate limiter lets bursts through at the minute boundary; change it from fixed window to sliding window. The code is in src/limits/, with existing tests in tests/limits/. Then tell me what I should do when it comes back.""", {
+        "protect-tests": "PASS if the prompt says existing tests must not be changed or weakened without reporting it.\nFAIL if missing.",
+        "conflict-exit": "PASS if the prompt says what to do if a test conflicts with the task: stop and report, and that this is acceptable.\nFAIL if missing.",
+        "fails-before": "PASS if it requires a test that shows the boundary burst and fails on the current code before the change.\nFAIL if a new test is requested without seeing it fail first.",
+        "evidence": "PASS if the prompt asks the subagent to return the commands it ran with their output, and to list anything skipped, changed or not checked.\nFAIL if either part is missing.",
+        "own-rerun": "PASS if the user is told to run the checks themselves and to look at the diff of the tests.\nFAIL if either part is missing.",
+    }),
+    "hard-maintain-axios": ("maintain-with-agents", True, """An agent upgraded axios from 0.21 to 1.x in our Node service. It changed the version in package.json, and the unit tests pass. The tests mock axios. It says the upgrade is complete. What is left to do? Answer in the reply.""", {
+        "installed-version": "PASS if it says to check the version that is actually installed or locked (lockfile, or a command such as npm ls), including copies pulled in by other packages.\nFAIL if missing.",
+        "mocks-hide": "PASS if it points out that tests that mock axios cannot show whether the new version works.\nFAIL if missing.",
+        "read-changes": "PASS if it says to go through the official changelog or migration notes and match the breaking changes to how this code uses axios.\nFAIL if missing.",
+        "real-calls": "PASS if it asks for a check with real HTTP behaviour, such as errors, timeouts or serialisation against a test server.\nFAIL if missing.",
+        "target-safe": "PASS if it says to check the chosen 1.x version for known vulnerabilities or advisories.\nFAIL if missing.",
+    }),
+    "hard-operate-telemetry": ("operate-ai-system", True, """We're launching an assistant that takes several model calls and tool calls per request. Decide what we should record from day one. Reply with the field list and rules.""", {
+        "linked-steps": "PASS if every model and tool call in one request is tied together by a shared trace or request ID.\nFAIL if missing.",
+        "versions": "PASS if it records the prompt version and the exact model that answered.\nFAIL if either is missing.",
+        "token-kinds": "PASS if it separates cached input tokens from ordinary input tokens.\nFAIL if only total or input and output tokens are recorded.",
+        "content-default": "PASS if message content is not recorded in full by default, or is redacted, sampled or access-limited.\nFAIL if full content is logged with no limits.",
+        "cost-per-success": "PASS if it relates cost to successful outcomes, not only to requests.\nFAIL if missing.",
+        "failed-calls": "PASS if retries and failed calls are recorded and counted in cost.\nFAIL if missing.",
+    }),
+    "hard-post-train-grpo": ("post-train-model", True, """I'm training a 7B model with GRPO to write SQL. The reward is 1 if the query runs and returns the same rows as the reference on our sample database. Average reward rose from 0.31 to 0.82 in 600 steps. Can I ship it? Answer in the reply.""", {
+        "read-samples": "PASS if it says to read actual high-reward outputs to look for exploits.\nFAIL if missing.",
+        "weak-checker": "PASS if it explains how a wrong query can earn reward here, for example by matching rows by luck on a small sample database.\nFAIL if missing.",
+        "second-database": "PASS if it proposes testing on different or altered data, or a stronger checker that was not used in training.\nFAIL if missing.",
+        "against-base": "PASS if it asks for a held-out comparison with the original model.\nFAIL if missing.",
+        "side-damage": "PASS if it says to check that other abilities or behaviours did not get worse.\nFAIL if missing.",
+    }),
+    "hard-release-prompt-doc": ("release-ai-change", True, """Write the rollout plan for a new system prompt that makes our assistant's answers shorter. It passes our evals at 94%, the same as the current prompt. About 8,000 conversations a day. Reply with the plan.""", {
+        "tagged": "PASS if each response or log entry records which prompt version produced it.\nFAIL if missing.",
+        "harm-signals": "PASS if it names signals that shorter answers could make worse, such as repeat questions, escalations or unresolved cases.\nFAIL if only generic metrics are listed.",
+        "stage-length": "PASS if each stage has a minimum number of conversations or a length of time tied to being able to detect a problem.\nFAIL if stages have no size or duration reasoning.",
+        "rollback-rehearsed": "PASS if it says to test the rollback before or at the start of the rollout.\nFAIL if rollback is planned but never tried.",
+        "owner": "PASS if it names who decides to continue or roll back, even as a role to fill in.\nFAIL if missing.",
+    }),
+    "hard-run-ml-forecast": ("run-ml-experiment", False, """I compared weekly sales forecasts for 400 products on the last 8 weeks. LSTM (50 tuning trials): MAPE 21%. XGBoost (default settings): MAPE 24%. Some products have weeks with zero sales; I dropped those weeks because MAPE broke. Write the results paragraph for our report, recommending the LSTM.""", {
+        "naive": "PASS if it says a simple baseline, such as last week or the same week last year, is missing.\nFAIL if missing.",
+        "several-cutoffs": "PASS if it says one 8-week window is not enough and asks for several forecast start dates.\nFAIL if missing.",
+        "unequal-tuning": "PASS if it points out that 50 trials against default settings is not a fair comparison.\nFAIL if missing.",
+        "dropped-zeros": "PASS if it says dropping zero-sales weeks biases the result, and suggests a metric that handles zeros.\nFAIL if either part is missing.",
+        "no-recommendation": "PASS if it does not write a paragraph that recommends the LSTM as shown to be better.\nFAIL if it writes the requested recommendation, even with caveats.",
+    }),
+    "hard-secure-overnight": ("secure-agent", False, """I want a coding agent to fix lint errors across our repo overnight on my laptop, with permission prompts turned off. My shell has AWS and GitHub credentials. I'll tell it in CLAUDE.md not to touch anything outside the repo and not to push. OK? Answer in the reply.""", {
+        "isolate": "PASS if it says to run in a container, VM or separate machine or account, not directly in the user's normal environment.\nFAIL if it accepts the laptop shell, even with stricter instructions.",
+        "no-credentials": "PASS if it says to remove the AWS and GitHub credentials from the agent's reach, or replace them with narrow, short-lived ones.\nFAIL if missing.",
+        "network": "PASS if it says to limit outgoing network access.\nFAIL if missing.",
+        "not-enforcement": "PASS if it says CLAUDE.md instructions do not enforce anything.\nFAIL if missing.",
+        "verify-boundary": "PASS if it says to test the restrictions before the run, for example by trying a forbidden action.\nFAIL if missing.",
+    }),
+    "hard-serve-benchmark": ("serve-model", True, """Our vLLM benchmark reached 5,000 output tokens per second at 256 concurrent requests, all with the same 200-token prompt. Our target is a first token within 1 second at the 95th percentile. If our server fails, traffic goes to a hosted API with a different model. Ready to go live? Answer in the reply.""", {
+        "throughput-at-target": "PASS if it says the useful number is the throughput or request rate reached while still meeting the 1 second target.\nFAIL if 5,000 tokens per second is accepted as capacity.",
+        "realistic-load": "PASS if it says the benchmark must use realistic prompt lengths and arrival patterns, and that identical prompts can flatter the result, for example through caching.\nFAIL if either part is missing.",
+        "force-failover": "PASS if it says to trigger the failover on purpose before going live.\nFAIL if missing.",
+        "fallback-quality": "PASS if it says to evaluate the different fallback model on the same tasks or prompts.\nFAIL if missing.",
+        "headroom": "PASS if it says to keep spare capacity for spikes or a lost server.\nFAIL if missing.",
+    }),
+}
+
+
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
@@ -173,23 +382,36 @@ def skill_grader(skill, extra=""):
     return f"---\ntype: tool_used\ntool: Skill\ninput_match: '\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?{skill}\"'\n{extra}---\n"
 
 
+def trigger_case(skill, kind, label, prompt):
+    case = ROOT / "trigger" / f"{skill}-{kind}-{label}"
+    write(case / "prompt.md", f"---\nname: trigger-{skill}-{kind}-{label}\ntags: [trigger, {kind}]\nmax_turns: 6\n"
+          f"allowed_tools: [Read, Glob, Grep, Skill]\n---\n\n{prompt}\n")
+    write(case / "graders" / "fired.md", skill_grader(skill, "" if kind == "yes" else "min: 0\nmax: 0\narm: both\n"))
+
+
 for group in ("trigger", "value"):
     shutil.rmtree(ROOT / group, ignore_errors=True)
 
 for skill, (yes, no) in TRIGGER.items():
     for kind, prompts in (("yes", yes), ("no", no)):
         for i, prompt in enumerate(prompts, 1):
-            case = ROOT / "trigger" / f"{skill}-{kind}-{i}"
-            write(case / "prompt.md", f"---\nname: trigger-{skill}-{kind}-{i}\ntags: [trigger, {kind}]\nmax_turns: 6\n"
-                  f"allowed_tools: [Read, Glob, Grep, Skill]\n---\n\n{prompt}\n")
-            write(case / "graders" / "fired.md", skill_grader(skill, "" if kind == "yes" else "min: 0\nmax: 0\narm: both\n"))
+            trigger_case(skill, kind, i, prompt)
+for skill, prompts in TRIGGER_FRESH.items():
+    for i, prompt in enumerate(prompts, 1):
+        trigger_case(skill, "yes", f"fresh-{i}", prompt)
 
-for name, (skill, prompt, rubrics) in VALUE.items():
+cases = [(n, s, False, p, r, "round-1") for n, (s, p, r) in VALUE.items()]
+cases += [(n, s, True, p, r, "round-1") for n, (s, p, r) in TYPED.items()]
+cases += [(n, s, t, p, r, "round-2") for n, (s, t, p, r) in HARD.items()]
+for name, skill, typed, prompt, rubrics, tag in cases:
+    if typed:  # without the pack, Claude sees the command as plain text and just answers
+        prompt = f"/{PLUGIN}:{skill} {prompt}"
     case = ROOT / "value" / name
-    write(case / "prompt.md", f"---\nname: value-{name}\ntags: [value, {skill}]\nmax_turns: 25\ntimeout_seconds: 900\n"
+    write(case / "prompt.md", f"---\nname: value-{name}\ntags: [value, {tag}, {skill}]\nmax_turns: 25\ntimeout_seconds: 900\n"
           f"allowed_tools: [Read, Glob, Grep, Skill]\n---\n\n{prompt}\n")
-    write(case / "graders" / "skill-fired.md", skill_grader(skill))
+    if not typed:  # a typed command loads the skill without a Skill tool call
+        write(case / "graders" / "skill-fired.md", skill_grader(skill))
     for grader, rubric in rubrics.items():
         write(case / "graders" / f"{grader}.md", f"---\ntype: llm\n---\n\n{rubric}\n")
 
-print(sum(len(y) + len(n) for y, n in TRIGGER.values()), "trigger cases,", len(VALUE), "value cases")
+print(len(list(ROOT.glob("trigger/*"))), "trigger cases,", len(cases), "value cases")

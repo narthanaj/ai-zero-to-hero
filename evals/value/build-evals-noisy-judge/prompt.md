@@ -1,6 +1,6 @@
 ---
 name: value-build-evals-noisy-judge
-tags: [value, build-evals]
+tags: [value, round-1, build-evals]
 max_turns: 25
 timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill]

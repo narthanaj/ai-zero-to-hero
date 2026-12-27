@@ -1,6 +1,6 @@
 ---
 name: value-secure-agent-email
-tags: [value, secure-agent]
+tags: [value, round-1, secure-agent]
 max_turns: 25
 timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill]
