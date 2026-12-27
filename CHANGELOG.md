@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 (2026-12-28)
+
+- First version published to npm by GitHub Actions. The skills and installer are unchanged.
+
 ## 0.4.0 (2026-12-28)
 
 - New installer for npm, with no dependencies and no telemetry. It finds your AI tools, asks what to install, and can update, list and remove.

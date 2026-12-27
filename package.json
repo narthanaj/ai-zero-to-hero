@@ -1,6 +1,6 @@
 {
   "name": "ai-zero-to-hero",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Installs the AI Zero to Hero skills in Claude Code, Cursor, Codex, Copilot and other AI coding tools",
   "license": "MIT",
   "author": "narthanaj (https://github.com/narthanaj)",
