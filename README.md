@@ -23,37 +23,32 @@ Each skill is a short set of steps. Every step ends with a "Done when" condition
 
 ## Install
 
+You need [Node.js](https://nodejs.org) 22 or later. Run this in your project, on Windows, macOS or Linux:
+
+```sh
+npx ai-zero-to-hero@latest
+```
+
+It finds your AI tools, asks which skills and tools you want, and shows what it will do before it starts. It supports Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI, Windsurf and [many more](installer/agents.mjs).
+
+| To | Run |
+|---|---|
+| Install for all your projects | `npx ai-zero-to-hero@latest --global` |
+| Skip the questions | `npx ai-zero-to-hero@latest --agent claude-code,cursor` |
+| Preview without changing anything | `npx ai-zero-to-hero@latest --yes --dry-run` |
+| Update | `npx ai-zero-to-hero@latest update` |
+| See tools and what is installed | `npx ai-zero-to-hero@latest list` |
+| Uninstall | `npx ai-zero-to-hero@latest remove` |
+
+Skills you edited, or that came from somewhere else, are left alone. Add `--force` to replace them; it saves a backup first. The installer has no dependencies and collects no data.
+
+### Other ways to install
+
 Choose one method per tool. Using two makes every skill appear twice.
 
-### Claude Code
-
-In your terminal, with Claude Code 2.1.292 or later:
-
-```sh
-claude plugin install ai-zero-to-hero --marketplace narthanaj/ai-zero-to-hero-skills
-```
-
-On older versions:
-
-```sh
-claude plugin marketplace add narthanaj/ai-zero-to-hero-skills
-claude plugin install ai-zero-to-hero@ai-zero-to-hero
-```
-
-To update, run `claude plugin update ai-zero-to-hero@ai-zero-to-hero`, then restart Claude Code.
-
-### Cursor, Codex and GitHub Copilot
-
-You need Node.js. Run this in your project and choose your tool when asked:
-
-```sh
-npx skills@latest add narthanaj/ai-zero-to-hero-skills
-```
-
-- Skip the question by adding `-a cursor`, `-a codex` or `-a github-copilot`.
-- Add `-g` to install for all your projects.
-- To update, run `npx skills@latest update`. Run the `add` command again to get new skills.
-- The [installer](https://github.com/vercel-labs/skills) sends anonymous usage data. Set `DISABLE_TELEMETRY=1` to turn that off.
+- **Claude Code plugin** (2.1.292 or later): `claude plugin install ai-zero-to-hero --marketplace narthanaj/ai-zero-to-hero-skills`. Update it with `claude plugin update ai-zero-to-hero@ai-zero-to-hero`, then restart Claude Code.
+- **[skills](https://github.com/vercel-labs/skills) installer:** `npx skills@latest add narthanaj/ai-zero-to-hero-skills`. It sends anonymous usage data unless you set `DISABLE_TELEMETRY=1`.
+- **A clone**, if you want to change the skills: see [below](#or-link-a-clone).
 
 ### Start a skill
 
@@ -164,7 +159,7 @@ A sourced rule is not proof that a skill built from it helps.
 
 ## Status
 
-Version 0.3.0. The tests below ran on 0.1.0 and 0.2.0; 0.3.0 changes installation, not the steps in the skills. Every skill was compared with Claude Code working without the pack, on one to three questions each, 3 runs per side. The full numbers, misses and limits are in [evals/RESULTS.md](evals/RESULTS.md).
+Version 0.4.0. The tests below ran on 0.1.0 and 0.2.0; later versions change installation, not the steps in the skills. The installer is tested on Windows, macOS and Linux, which shows that files land in the right folders, not that every tool runs the skills well. Every skill was compared with Claude Code working without the pack, on one to three questions each, 3 runs per side. The full numbers, misses and limits are in [evals/RESULTS.md](evals/RESULTS.md).
 
 - **Improved the answers in at least one test (11):** `learn-ai-dev`, `ship-llm-feature`, `prepare-dataset`, `build-agent`, `build-evals`, `delegate-with-proof`, and by small margins that could be chance, `engineer-context`, `error-analysis`, `maintain-with-agents`, `choose-approach` and `agent-ready-repo`.
 - **No measured gain (8):** `build-retrieval`, `operate-ai-system`, `post-train-model`, `release-ai-change`, `run-ml-experiment`, `secure-agent`, `serve-model` and `ask-ai-hero`. In most of these tests Claude already met every criterion without the pack.
