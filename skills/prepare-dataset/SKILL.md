@@ -68,7 +68,7 @@ Add one rule at a time. Log rows in, removed and share, by source, language or c
 
 Apply to the test split only the rules production also applies. Quarantine broken test rows and report the count.
 
-Open [pipelines.md](references/pipelines.md) when the build has joins, runs on a schedule, needs a data contract or compares competing filters.
+Open [pipelines.md](references/pipelines.md) when the build has joins, is scheduled, feeds a live model, needs a contract or compares filters.
 
 **Done when** rows in = rows kept + removed by each rule + quarantined, per source, and each rule has a sample verdict.
 
@@ -80,7 +80,7 @@ Decide whether the task is **prescriptive** (one right answer: disagreement mean
 
 Write the guideline from problems the domain owner notes on real rows. Then two people label the same random sample independently, or one expert relabels a blind sample later. Open [labelling.md](references/labelling.md) before using several annotators or an LLM, inheriting labels, or correcting a test set.
 
-Labels you write are model labels. Never present them as human ground truth.
+Labels you write are model labels. Never present them as human truth.
 
 **Done when** the guideline is versioned with the labels, or marked "unavailable" for inherited ones, and chance-corrected agreement is reported with its coefficient and n, or marked "not measured" with the reason.
 
@@ -94,8 +94,8 @@ Report split sizes, largest filter loss, agreement and gaps. Runs pin this versi
 
 **Done when** the completed record is stored with the version and the rebuild matches, or its nondeterminism is named, or it is marked not run with the reason. If any check could not run, call the dataset provisional.
 
-Next: call `run-ml-experiment` to train, or suggest `/post-train-model` for fine-tuning an LLM.
+Next, with the data record: call `run-ml-experiment`, `build-evals` (eval set) or suggest `/post-train-model`.
 
 ## Teach
 
-Just before showing the first overlap check, ask once: "You removed duplicates from the training set. Can the test score still be inflated?" Reveal the answer with the cross-split count. Skipping is free; on "just ship", do not ask.
+Just before showing the first overlap check, ask once: "You removed duplicates from the training set. Can the test score still be inflated?" Reveal it with the cross-split count. Skipping is free; on "just ship", ask nothing.

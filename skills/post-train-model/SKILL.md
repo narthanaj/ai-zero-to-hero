@@ -28,7 +28,7 @@ Runs: config, commit, seed, cost, validation score; failed runs too
 Result: baseline vs base vs tuned, per suite; checkpoint; known gaps
 ```
 
-No frozen eval: call `build-evals`. No scored, seriously revised prompt: call `choose-approach`. Unlabelled failures: call `error-analysis`.
+Read the decision, failure table and data record if they exist. No frozen eval: call `build-evals`. No scored, seriously revised prompt: call `choose-approach`. Unlabelled failures: call `error-analysis`.
 
 | Dominant failure | Lever | Open |
 |---|---|---|
@@ -93,4 +93,4 @@ Store the weights with the base revision, tokenizer, template, data version and 
 
 ## Teach
 
-Before showing the first masked batch in step 3, ask once: "The loss is falling smoothly. Which tokens is the model learning to predict?" Then show the printed mask. Skipping is free; on "just ship", do not ask.
+Before showing the first masked batch in step 3, ask once: "The loss is falling smoothly. Which tokens is the model learning to predict?" Then show the printed mask. Skipping is free; on "just ship", ask nothing.

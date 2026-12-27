@@ -19,7 +19,7 @@ Before renting GPUs, load-testing a paid API or changing live traffic, state the
 - **Traffic**, from logs: mean and peak requests per second; input, cached and output tokens at p50 and p99; the share that could be batched.
 - **Targets**: p99 time to first token (TTFT), p99 time per output token (TPOT), availability, quality bar.
 
-Without logs, estimate, and mark the decision **provisional**.
+Read the run record of a tuned model, if any. Without logs, estimate, and mark the decision **provisional**.
 
 **Done when** each item is marked measured, estimated or not applicable.
 
@@ -62,7 +62,7 @@ Run the branch for each option still in contention.
 
 - Sending everything at once, or capping concurrency and ignoring the client's queue. Use finite arrival rates.
 - Rerunning the same prompts against a warm prefix cache.
-- Random prompts in place of real lengths and shared prefixes.
+- Random prompts, not real lengths and shared prefixes.
 - Quoting tokens/s without the latency targets.
 
 Put measured capacity back into step 2 and decide again. If peak does not fit, tune or add replicas, reprice and retest, or tell the user that no tested option meets the targets and let them choose.
@@ -82,7 +82,7 @@ Open [routing-and-fallback.md](references/routing-and-fallback.md) when adding a
 
 ## 6. Hand over
 
-Engine, precision, routing and hardware changes can lower quality without an error. Suggest `/release-ai-change` for canary and rollback, and `/operate-ai-system` for ongoing evals through the production path.
+Leave this **serving decision**. Engine, precision, routing and hardware changes can lower quality without an error. Suggest `/release-ai-change` for canary and rollback, and `/operate-ai-system` for ongoing evals through the production path.
 
 ```
 Decision: hosted | self-hosted, final | provisional
@@ -99,7 +99,7 @@ Revisit when: <traffic, price or model change>
 
 ## Teach
 
-Just before showing the step 2 result, ask once: "Averaged over a month, how busy would these GPUs be, and how busy must they be to beat the API?" Then reveal both figures. Skipping is free; "just ship" means do not ask.
+Just before showing the step 2 result, ask once: "Averaged over a month, how busy would these GPUs be, and how busy must they be to beat the API?" Then reveal both. On "just ship", skip it.
 
 ## Facts that age
 

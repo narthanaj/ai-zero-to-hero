@@ -1,6 +1,6 @@
 # Working on this pack
 
-A pack of 18 agent skills for AI development: building AI systems, and building software with AI. Everything ships from `skills/`. Evidence lives in `docs/research/` and is never loaded by a skill.
+A pack of 19 agent skills for AI development: building AI systems, and building software with AI. Everything ships from `skills/`. Evidence lives in `docs/research/` and is never loaded by a skill.
 
 ## Authoring standard
 
@@ -32,15 +32,25 @@ A pack of 18 agent skills for AI development: building AI systems, and building 
 
 ## Call graph
 
-Model-invoked: `choose-approach`, `error-analysis`, `build-evals`, `build-agent`, `secure-agent`, `run-ml-experiment`, `delegate-with-proof`.
+Model-invoked: `choose-approach`, `error-analysis`, `build-evals`, `build-agent`, `secure-agent`, `run-ml-experiment`, `delegate-with-proof`, `engineer-context`.
 
 A skill may tell the agent to call a model-invoked skill. A user-invoked skill can only be suggested to the user, as `/name`. Outside skills (`tdd`, `code-review`, `diagnosing-bugs`, `grilling`, `research`) are optional: write "if installed" and state the fallback.
 
 Each topic has one home. Link to the skill that owns it rather than restating it.
 
+**Links.** Place a link at the step where the need appears, and only if it changes what someone does next. Every skill leads somewhere, is reached from another working skill, and has a row in `ask-ai-hero`. The short form `/name` also works in a plugin install.
+
+**Hand-offs.** A skill looks first for an earlier result and leaves its own under one fixed name:
+
+- Main flow: decision, failure table, eval suite, context plan, retrieval report, security report, release record, operations report
+- Model work: data record, run record, serving decision
+- Coding: proof report
+
+Read the saved result, not the whole earlier conversation. A missing result never blocks a skill: it continues and says what was missing.
+
 ## Checks
 
-- `scripts/lint` after every change.
+- `scripts/lint` after every change. It also checks the links between skills.
 - GitHub runs `scripts/lint` on every pull request, and checks that `evals/` matches `scripts/make-evals.py`.
 - `claude plugin validate . --strict` after touching either manifest.
 - On each release, raise `version` in `.claude-plugin/plugin.json` and add an entry to `CHANGELOG.md`. Installed copies only update when the version changes. Keep `version` out of `marketplace.json`.

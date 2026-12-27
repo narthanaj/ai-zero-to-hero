@@ -23,7 +23,7 @@ The user chose to be taught, so the pack's one-question limit does not apply. Sk
 
 ## 1. Agree the goal
 
-Read `~/.ai-zero-to-hero/progress.md` if it exists. Ask what the learner wants to be able to do, then match it:
+Read `~/.ai-zero-to-hero/progress.md` if present. Ask what the learner wants to be able to do, then match it:
 
 | Goal | Path |
 |---|---|

@@ -51,7 +51,7 @@ In AI SDK these conflict. Pick one, record why, and test it.
 4. Keep non-text blocks (thinking, tool calls and results) unchanged. On current Claude models, dropping or editing them can cause a 400.
 5. Resend instructions and tools every turn unless the docs say they persist. Set the provider's storage option explicitly.
 6. Store messages in a form that keeps JSON key order. Reordering (Postgres `jsonb`) causes prompt cache misses.
-7. When history nears the window, call `build-agent` and follow its `long-runs.md` on shrinking context and keeping the user's standing rules.
+7. When history nears the window, call `engineer-context` to shrink it and keep the user's standing rules.
 
 Cap every continuation loop with a maximum count and a token budget.
 

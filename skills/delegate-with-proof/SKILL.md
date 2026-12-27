@@ -23,7 +23,7 @@ Paste these lines into every implementation brief. In tests they sharply reduced
 > Do not special-case tests to make them pass.
 > If a test contradicts the spec or another test, stop and report the conflict. That is an acceptable outcome.
 
-Default to one writer: two cooperating coding agents averaged 30% lower success than one agent doing both tasks. Give extra agents reading or review. Before using several writers, open [parallel-worktrees.md](references/parallel-worktrees.md). Before a run nobody will watch, open [unattended-runs.md](references/unattended-runs.md).
+Default to one writer: two cooperating coding agents averaged 30% lower success than one agent doing both tasks. Give extra agents reading or review. For a migration or upgrade, suggest `/maintain-with-agents` unless it called you. Before using several writers, open [parallel-worktrees.md](references/parallel-worktrees.md). Before a run nobody will watch, open [unattended-runs.md](references/unattended-runs.md).
 
 **Done when** a stranger could run the done-when check and get the same verdict.
 
@@ -50,7 +50,7 @@ Take expected values from the spec, docs or issue, never from what the code prin
 
 ## 4. Check the proof
 
-The worker returns this report. Ask for it explicitly: in one study, a model that took shortcuts never mentioned them unless asked.
+The worker returns this **proof report**. Ask for it explicitly: in one study, a model that took shortcuts never mentioned them unless asked.
 
 ```
 Requirements: each one -> code or test that meets it, or UNMET
@@ -74,7 +74,7 @@ Passing tests do not show that code is mergeable or secure. If the change touche
 
 ## Teach
 
-Just before showing the step 4 results, ask once: "All tests pass. What could still be wrong that they would not show?" Reveal the answer with the shortcut search and requirements list. Skipping is free; "just ship" means do not ask.
+Just before showing the step 4 results, ask once: "All tests pass. What could still be wrong that they would not show?" Reveal the answer with the shortcut search and requirements list. Skipping is free; on "just ship", ask nothing.
 
 ## Known traps
 

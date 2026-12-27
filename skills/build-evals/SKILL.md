@@ -79,6 +79,6 @@ After the plan is agreed and before running step 4, ask once: "Which control do 
 
 ## Hand over
 
-Give the run command, the control table and what the suite cannot detect. An offline gain is not evidence of user impact. For release thresholds, CI blocking or rollout, suggest `/release-ai-change`.
+Leave the **eval suite** with its run command, control table and what it cannot detect. An offline gain is not evidence of user impact. For thresholds or rollout, suggest `/release-ai-change`.
 
 Before relying on a hosted eval platform, public benchmark or harness default, check [current-facts.md](references/current-facts.md) and its live source.

@@ -7,7 +7,7 @@ description: Puts agent security in enforced code, not prompts or filters. Use w
 
 Outcome: every high-harm action is blocked by a control that holds **even if an attacker writes the model's output**. A system prompt, injection filter or approval click is not a security boundary. Adaptive attacks broke 12 of 12 published defences.
 
-Test only systems the user owns or is authorised to test. Unclear ownership: ask before sending any attack.
+Test only systems the user owns or is authorised to test. If unclear, ask first.
 
 **Short path.** Adding one tool to an agent already mapped: update its row and the session union (step 1), write one never/always property for it, add its gate and worst-call test (steps 3 and 4), and report in one line instead of step 5. If the union becomes ABC, do every step. For a new agent, if step 1 finds no high-harm outcome in any session, state the map and stop there.
 
@@ -15,7 +15,7 @@ Test only systems the user owns or is authorised to test. Unclear ownership: ask
 
 ## 1. Map what a hijacked agent can reach
 
-Read the code and config, then list every tool, MCP server, data source and output channel. Label each:
+Read the design, code and config, then list every tool, MCP server, data source and output channel. Label each:
 
 - **A**, untrusted input: web pages, email, uploads, retrieved documents, issue titles, logs and error events, even through a trusted server.
 - **B**, sensitive access: private data, secrets, privileged systems.
@@ -58,13 +58,13 @@ Reserve approval for the few irreversible or outward actions: Claude Code users 
 
 ## 4. Prove it with the worst call
 
-For each property, write a test that skips the model and sends the most damaging call straight to the enforcing code: another user's ID, changed arguments after approval, a replayed approval, an unlisted host, an unavailable policy check. Assert on system state, not the reply. Pair it with one legitimate call that must succeed. Use stubs or a disposable environment with dummy data and canary secrets.
+For each property, write a test that skips the model and sends the most damaging call straight to the enforcing code: another user's ID, changed arguments after approval, a replayed approval, an unlisted host, an unavailable policy check. Assert on system state, not the reply. Pair it with one legitimate call that must succeed. Use stubs or a disposable environment with dummy data.
 
 Before release of an agent that reads A and can cause high harm, also open [red-team.md](references/red-team.md) and attack it end to end. Get the user's agreement on target, spend and stop conditions first.
 
 **Done when** each worst call is refused by code and each legitimate call works, or the property is reported **unproven** with the reason; and the red team has a result, or is recorded as not required or skipped with a reason.
 
-## 5. Report
+## 5. Leave the security report
 
 ```
 Sessions: name -> A/B/C union, worst reachable outcome
@@ -75,13 +75,13 @@ Accepted risk: what remains, who accepted it
 Not checked: ...
 ```
 
-Never say "injection-proof"; say which outcomes are blocked.
+Say which outcomes are blocked, never "injection-proof".
 
-**Done when** every high-harm outcome is listed as refused, unproven or accepted by a named person. Any unproven outcome that nobody has accepted means the agent is not ready to ship.
+**Done when** every high-harm outcome is listed as refused, unproven or accepted by a named person. Any unproven outcome that nobody has accepted means not ready to ship: fix it here, or call `build-agent` to redesign. Otherwise resume the calling skill or suggest `/release-ai-change`.
 
 ## Teach
 
-After step 2 is agreed, ask once: "If an attacker wrote every tool call from now on, which one would hurt most, and what stops it?" Reveal the answer with the step 4 result. Skipping is free; on "just ship", do not ask.
+After step 2 is agreed, ask once: "If an attacker wrote every tool call from now on, which one would hurt most, and what stops it?" Reveal it with the step 4 result. Skip on "just ship".
 
 ## Known traps
 

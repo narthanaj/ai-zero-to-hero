@@ -10,9 +10,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FIELDS = {"name", "description", "disable-model-invocation", "argument-hint"}
 MODEL_INVOKED = {
     "choose-approach", "error-analysis", "build-evals", "build-agent",
-    "secure-agent", "run-ml-experiment", "delegate-with-proof",
+    "secure-agent", "run-ml-experiment", "delegate-with-proof", "engineer-context",
 }
+# Backticked names that look like skills but belong to other packs or tools.
+OUTSIDE = {"tdd", "code-review", "diagnosing-bugs", "grilling", "research", "teach", "to-spec", "implement"}
+ROUTERS = {"ask-ai-hero", "learn-ai-dev"}  # they point everywhere, so their links do not count as a real route
 errors, warnings = [], []
+routes = {}  # skill -> the other skills its files name
 today = datetime.date.today()
 if "--today" in sys.argv:
     today = datetime.date.fromisoformat(sys.argv[sys.argv.index("--today") + 1])
@@ -107,10 +111,29 @@ for d in sorted(p for p in (ROOT / "skills").glob("*") if p.is_dir()):
         if ref.resolve() not in linked:
             errors.append(f"skills/{d.name}: SKILL.md never links references/{ref.name}")
 
-    for other in re.findall(r"`(/?)([a-z][a-z0-9-]+)`", text):
-        slash, ref = other
-        if ref in names and ref != d.name and not slash and ref not in MODEL_INVOKED:
-            errors.append(f"{rel}: write user-invoked skill {ref!r} as `/{ref}`")
+    routes[d.name] = set()
+    for md in sorted(d.rglob("*.md")):
+        body, r = md.read_text(), md.relative_to(ROOT)
+        for slash, ref in re.findall(r"`(/?)([a-z][a-z0-9-]+)`", body):
+            if ref in names:
+                if ref != d.name:
+                    routes[d.name].add(ref)
+                if ref != d.name and not slash and ref not in MODEL_INVOKED:
+                    errors.append(f"{r}: write user-invoked skill {ref!r} as `/{ref}`")
+            elif slash and "-" in ref and ref not in OUTSIDE:
+                errors.append(f"{r}: `/{ref}` is not a skill in this pack; add it to OUTSIDE if that is intended")
+        for ref in re.findall(r"\b(?:call|suggest) `/?([a-z][a-z0-9-]+)`", body, re.I):
+            if ref not in names and ref not in OUTSIDE:
+                errors.append(f"{r}: hands over to unknown skill {ref!r}")
+
+for name in names:
+    if name not in ROUTERS:
+        if not routes.get(name):
+            errors.append(f"skills/{name}: names no next skill")
+        if not any(name in seen for other, seen in routes.items() if other not in ROUTERS):
+            errors.append(f"skills/{name}: no other skill leads here")
+    if name != "ask-ai-hero" and name not in routes.get("ask-ai-hero", ()):
+        errors.append(f"skills/{name}: missing from the ask-ai-hero map")
 
 manifest = ROOT / ".claude-plugin/plugin.json"
 listed = sorted(pathlib.Path(p).name for p in json.loads(manifest.read_text())["skills"])

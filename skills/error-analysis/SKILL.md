@@ -13,7 +13,7 @@ Outcome: a **failure table** built from outputs someone read, with a count, exam
 
 ## 1. Collect traces
 
-A trace is everything the system saw and did: input, final prompt, retrieved text, tool calls and results, output, version and time. If only the output is stored, add logging or replay inputs first.
+Start from any earlier failure table. A trace is everything the system saw and did: input, final prompt, retrieved text, tool calls and results, output, version and time. If only the output is stored, add logging or replay inputs first.
 
 - Plan for about 100 diverse traces, a floor for discovering failure types, not for measuring a rate. Read in batches of about 20 (judgement).
 - Put random traces in every batch. Add targeted ones: complaints, retries, very long or slow runs, rare segments. Record `random` or `targeted` for each.
@@ -42,10 +42,10 @@ For a multi-step agent, or whenever a grader or benchmark produced the verdict, 
 
 ## 3. Group, then count
 
-1. Group the notes into named failure types. Take names from the notes, not a standard list such as "coherence".
+1. Group the notes into named failure types. Take names from the notes, not a standard list.
 2. Define each type so that two readers would sort a trace the same way. Split a type if its members need different fixes; merge types that share one.
 3. Relabel earlier traces under the final definitions.
-4. Count each failed trace under its first failure, and any independent second failure under its own type. Type counts can then exceed the number of failed traces. Keep "other" visible.
+4. Count each failed trace under its first failure, and any independent second failure under its own type. Type counts can then exceed the number of failed traces. Show "other".
 5. Read another batch. Once about 100 traces are read, stop when a batch adds or changes no type.
 
 Give rates **from random traces only**, as k/n. Targeted and synthetic traces do not show production frequency. Seeing 0 in 100 does not rule out a 3% rate (rule of three, 95%).
@@ -80,7 +80,7 @@ Still unknown: segments not sampled, whether new types were still appearing
 ```
 
 - Checks or judges to write: call `build-evals` with the table.
-- The dominant type points to a different design (retrieval, workflow, agent, fine-tuning): call `choose-approach`.
+- The dominant type points to a different design: call `choose-approach`. Rules or facts lost in long input: call `engineer-context`.
 - A fix that changes a live system's behaviour: suggest `/release-ai-change` to the user.
 - A bug in ordinary code: use the `diagnosing-bugs` skill if installed, otherwise reproduce it with a failing test first.
 
@@ -88,4 +88,4 @@ Still unknown: segments not sampled, whether new types were still appearing
 
 ## Teach
 
-Just before revealing the counts, ask once: "Which failure do you expect to be most common, and what would you have built to catch it?" Then show the table. Skipping is free; on "just ship" or during an incident, ask nothing.
+Just before revealing the counts, ask once: "Which failure do you expect to be most common, and what would you have built to catch it?" Then show the table. Skip it on "just ship" or in an incident.

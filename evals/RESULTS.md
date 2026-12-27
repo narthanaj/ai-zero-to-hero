@@ -1,6 +1,6 @@
 # Test results
 
-Run on 2026-12-27 with Claude Code 2.1.358, model `claude-opus-5-6`, judge `claude-sonnet-5-6`. Total cost at list price: about $65, including the pilot.
+Run on 2026-12-27 with Claude Code 2.1.358, model `claude-opus-5-6`, judge `claude-sonnet-5-6`. Total cost at list price: about $65 for rounds 1 and 2, including the pilot, and about $39 for round 3.
 
 ## How to read this
 
@@ -36,7 +36,42 @@ Where both sides score 100, the case was too easy to show a difference either wa
 
 The one lower score, `delegate-with-proof` at 60 against 67, came from runs where the skill never started, so it reflects run-to-run variation.
 
-## Triggers: does the skill start when it should?
+## Round 3: version 0.2.0
+
+Adds `engineer-context`, new links between skills and fixed hand-off names. The new cases were written before running.
+
+| New case | With / without | Reading |
+|---|---|---|
+| `engineer-context`: rule lost in a summary | 93 / 80 | small gain, could be chance |
+| `engineer-context`: growing token bill | 87 / 80 | small gain, could be chance |
+| `engineer-context`: memory design | 100 / 100 | no measured gain |
+| Hand-off: failure table to `build-evals` | 100 / 100 | no measured gain |
+| Hand-off: earlier results to `release-ai-change` | 100 / 100 | no measured gain |
+
+Older cases were rerun with the pack only, to look for damage from the edits:
+
+| Skill | Before | 0.2.0 | Note |
+|---|---|---|---|
+| `build-agent`, harder case | 80 | 83 | the 0.2.0 figure also counts whether the skill started |
+| `operate-ai-system`, harder case | 83 | 89 | |
+| `run-ml-experiment`, harder case | 73 | 67 | the 0.2.0 figure also counts whether the skill started (1 of 3); 73 without that |
+| `secure-agent`, harder case | 80 | 94 | the skill now started in 2 of 3 runs |
+| `learn-ai-dev` | 100 | 83, rerun 100 | 0.1.0 scored 83 when rerun the same day |
+| `error-analysis` | 100 | 80 | 0.1.0 scored 87 when rerun the same day |
+| `serve-model`, harder case | 100 | 100 | first run hit the cost cap before grading and was rerun |
+| `build-evals`, `build-retrieval`, `delegate-with-proof`, `maintain-with-agents`, `post-train-model`, `release-ai-change`, harder cases | 100 | 100 | |
+| `choose-approach`, `ship-llm-feature`, `prepare-dataset`, `agent-ready-repo`, `ask-ai-hero` | 100 | 100 | |
+
+`error-analysis` failed "read conversations first" in 3 of 3 runs on 0.2.0 and 2 of 3 on 0.1.0. That is too few runs to rule out a small effect from the edits.
+
+Triggers, first run: 27 of 31 should-start cases and 24 of 24 near-misses. On the 28 cases used in round 2 the count was 24, against 25 before. Missed:
+
+- `build-evals`, "71% against 76% on 90 tasks" (0 of 3).
+- `delegate-with-proof`, "12 small issues tonight" (0 of 3).
+- `delegate-with-proof`, "background agent says all tests pass" (1 of 3; 3 of 3 when rerun).
+- `run-ml-experiment`, "validation loss shoots up to NaN" (1 of 3; 0 of 3 when rerun). Version 0.1.0 also started in only 1 of 6 runs that day.
+
+## Triggers in rounds 1 and 2: does the skill start when it should?
 
 A case passes when the skill starts in at least 2 of 3 runs, or, for a near-miss, in at most 1 of 3.
 
