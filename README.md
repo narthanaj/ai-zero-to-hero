@@ -2,8 +2,6 @@
 
 <img src="docs/assets/banner.svg" alt="AI Zero to Hero Skills: 19 agent skills for building AI, and building with AI" width="100%">
 
-<br><br>
-
 [![npm](https://img.shields.io/npm/v/ai-zero-to-hero?color=7c3aed)](https://www.npmjs.com/package/ai-zero-to-hero)
 [![Check](https://github.com/narthanaj/ai-zero-to-hero-skills/actions/workflows/check.yml/badge.svg)](https://github.com/narthanaj/ai-zero-to-hero-skills/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
