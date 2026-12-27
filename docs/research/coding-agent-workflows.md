@@ -278,5 +278,5 @@ Done when: All five answers are written, caps and boundaries were tested, the pi
 - Independent replication of the OpenAI, Cursor and Anthropic large autonomous builds.
 - A METR estimate newer than February 2026.
 - Faros telemetry on PR size and review time appeared only in search excerpts, so it is excluded from the findings.
-- Lulla et al. on AGENTS.md efficiency was seen only through secondary citation and is excluded.
+- Lulla et al. on AGENTS.md efficiency was seen only through secondary citation here. Its abstract was read on 2026-12-27: see finding 25 in mcp-tools-skills.md.
 - The body of the five-model specification-frame paper (arXiv 2609.23270). The PDF was unreadable; its abstract shows mixed results that shrink under stricter scoring, so it is excluded from the findings.

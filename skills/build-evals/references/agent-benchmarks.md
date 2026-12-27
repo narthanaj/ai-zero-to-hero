@@ -43,7 +43,7 @@ Be sceptical of gaps under 3 points between agents until configurations match. M
 
 ## Label failures before tuning the agent
 
-Read the transcript and grader output together. Give each failure one label: infrastructure, bad spec, bad grader, agent error or hack. On a disputed failure, run the reference and the agent's output outside the test suite. On CORE-Bench, one model went from 42% to 95% after grader fixes and a less constrained scaffold, so a low score may say little about the agent.
+Read the transcript and grader output together. Call `error-analysis` and use the origin labels in its `agent-failure-triage.md`, so counts can be combined. On a disputed failure, run the reference and the agent's output outside the test suite. On CORE-Bench, one model went from 42% to 95% after grader fixes and a less constrained scaffold, so a low score may say little about the agent.
 
 ## Contamination and ageing
 

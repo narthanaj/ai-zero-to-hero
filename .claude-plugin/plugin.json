@@ -3,10 +3,38 @@
   "version": "0.1.0",
   "description": "Skills for AI development from zero to expert: building AI systems, and building software with AI.",
   "license": "MIT",
-  "keywords": ["ai-engineering", "llm", "agents", "evals", "rag", "machine-learning", "skills"],
+  "keywords": [
+    "ai-engineering",
+    "llm",
+    "agents",
+    "evals",
+    "rag",
+    "machine-learning",
+    "skills"
+  ],
   "skills": [
+    "./skills/ask-ai-hero",
+    "./skills/learn-ai-dev",
     "./skills/choose-approach",
+    "./skills/ship-llm-feature",
+    "./skills/error-analysis",
     "./skills/build-evals",
-    "./skills/delegate-with-proof"
-  ]
+    "./skills/release-ai-change",
+    "./skills/operate-ai-system",
+    "./skills/build-retrieval",
+    "./skills/build-agent",
+    "./skills/secure-agent",
+    "./skills/prepare-dataset",
+    "./skills/run-ml-experiment",
+    "./skills/post-train-model",
+    "./skills/serve-model",
+    "./skills/agent-ready-repo",
+    "./skills/delegate-with-proof",
+    "./skills/maintain-with-agents"
+  ],
+  "author": {
+    "name": "narthanaj",
+    "url": "https://github.com/narthanaj"
+  },
+  "repository": "https://github.com/narthanaj/ai-zero-to-hero"
 }

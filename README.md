@@ -1,0 +1,117 @@
+# AI Zero to Hero
+
+A pack of 18 agent skills for AI development. It covers two jobs: building AI systems (LLM features, agents, retrieval, models) and building ordinary software with coding agents.
+
+It is for developers who use Claude Code, from beginners who want a guided path to experienced engineers who want a checklist with proof at each step. No language or framework is required. The skills tell Claude to follow what your project already uses.
+
+## The failures it targets
+
+- Building RAG, an agent or a fine-tune before anything simpler has been shown to fail.
+- Writing metrics and judges for failures nobody has seen, or trusting a grader nobody has tested.
+- Writing LLM code from memory of an old SDK, and treating a refusal or cut-off reply as a JSON bug.
+- Agents that lose state, repeat payments or messages, or rely on a prompt as their security boundary.
+- Releases that cannot be traced to a version or rolled back.
+- Leaked test data, unfair baselines, and noise reported as a gain.
+- Accepting an agent's "done" without evidence.
+- Mistaking AI-assisted work for skill.
+
+Each skill is a short set of steps. Every step ends with a "Done when" condition that someone else could check, and small tasks get a shorter path.
+
+## Install
+
+The target is Claude Code. You need Git and Python 3.
+
+```sh
+git clone https://github.com/narthanaj/ai-zero-to-hero.git
+cd ai-zero-to-hero
+scripts/link
+```
+
+`scripts/link` symlinks each skill into `~/.claude/skills`, so keep the clone where it is. If a skill with the same name already exists there, the script reports a conflict and leaves it alone. Run the script again after pulling an update that adds or removes skills.
+
+- Link somewhere else: `scripts/link --target DIR`
+- Uninstall: `scripts/link --remove` (add the same `--target DIR` if you used one)
+
+Then type `/ask-ai-hero` and say what you are working on. To learn rather than finish a task, type `/learn-ai-dev`.
+
+## Main flow
+
+For an AI feature or agent:
+
+```
+choose-approach
+  -> /ship-llm-feature | /build-retrieval | build-agent
+  -> error-analysis <-> build-evals
+  -> secure-agent
+  -> /release-ai-change
+  -> /operate-ai-system
+  -> back to error-analysis
+```
+
+A slash means you type it. Join at any point. Use `secure-agent` earlier if an agent is about to get real credentials, untrusted content or write access.
+
+For model work:
+
+- Tuning a language model: `/prepare-dataset`, `/post-train-model`, `/serve-model`, `/release-ai-change`.
+- Predictive model: `/prepare-dataset`, then `run-ml-experiment`.
+
+## Skills
+
+"You type it" means only you can start the skill. "Claude can start it" means Claude may start it when it fits the task, and you can also type its name with a slash.
+
+| Skill | What it does | How it starts |
+|---|---|---|
+| **Getting started** | | |
+| [ask-ai-hero](skills/ask-ai-hero/SKILL.md) | Names the one skill to use next, and why | You type it |
+| [learn-ai-dev](skills/learn-ai-dev/SKILL.md) | Finds your level, then teaches through your own work with unaided checks | You type it |
+| **Main flow** | | |
+| [choose-approach](skills/choose-approach/SKILL.md) | Picks the simplest approach that meets a measured target | Claude can start it |
+| [ship-llm-feature](skills/ship-llm-feature/SKILL.md) | Takes an LLM feature to a deployed first version with handled failures | You type it |
+| [error-analysis](skills/error-analysis/SKILL.md) | Turns real outputs into a counted, ranked table of failures | Claude can start it |
+| [build-evals](skills/build-evals/SKILL.md) | Builds an eval suite whose graders have been tested | Claude can start it |
+| [secure-agent](skills/secure-agent/SKILL.md) | Puts agent security in code; also covers sandboxing and vetting packages | Claude can start it |
+| [release-ai-change](skills/release-ai-change/SKILL.md) | Rolls out a change with a canary and a rehearsed rollback | You type it |
+| [operate-ai-system](skills/operate-ai-system/SKILL.md) | Traces a live system and fixes quality, cost and latency problems | You type it |
+| **Building AI** | | |
+| [build-retrieval](skills/build-retrieval/SKILL.md) | Builds or fixes document search, starting from the simplest option | You type it |
+| [build-agent](skills/build-agent/SKILL.md) | Builds an agent with limits, durable state and safe retries | Claude can start it |
+| [prepare-dataset](skills/prepare-dataset/SKILL.md) | Turns raw data into a versioned dataset with leak-checked splits | You type it |
+| [run-ml-experiment](skills/run-ml-experiment/SKILL.md) | Trains and compares models with fair baselines and reruns | Claude can start it |
+| [post-train-model](skills/post-train-model/SKILL.md) | Fine-tunes, reinforces or distils a language model | You type it |
+| [serve-model](skills/serve-model/SKILL.md) | Compares hosted and self-hosted serving, then tests load and fallbacks | You type it |
+| **Building with AI** | | |
+| [agent-ready-repo](skills/agent-ready-repo/SKILL.md) | Sets up one runnable check, a short instruction file and enforced rules | You type it |
+| [delegate-with-proof](skills/delegate-with-proof/SKILL.md) | Hands coding work to an agent and checks the evidence that comes back | Claude can start it |
+| [maintain-with-agents](skills/maintain-with-agents/SKILL.md) | Handles migrations, upgrades, infrastructure changes and incidents, and measures whether agents pay off | You type it |
+
+## Evidence and its limits
+
+The rules draw on 577 findings across 28 topics in [docs/research](docs/research), collected in December 2026 from papers, official docs, course material, vendor posts and practitioner writing. Each finding lists its source. A sample was fact-checked, and each finding carries the result:
+
+| Status | Findings |
+|---|---|
+| Confirmed | 215 |
+| Corrected | 39 |
+| Unverifiable | 5 |
+| Not checked | 318 |
+
+Know the limits:
+
+- More than half of the findings were not in the checked sample.
+- Many pages were read through a summarising tool, and some papers only as abstracts. Open the source before quoting a number.
+- Some sources are vendors reporting on their own products.
+- Sources disagree in places. See [the list of contradictions](docs/research/_contradictions.md).
+- Thresholds marked "(judgement)" have no source.
+- Model names, prices, limits and legal dates go stale. Skills keep them in `references/current-facts.md` and tell Claude to check the source live.
+
+A sourced rule is not proof that a skill built from it helps.
+
+## Status
+
+Version 0.1.0. **No skill has been evaluated against a no-skill baseline yet**, so there is no evidence that using this pack gives better results than using Claude Code without it. Treat every skill as untested.
+
+Contributors should read [AGENTS.md](AGENTS.md) and run `scripts/lint` after every change.
+
+## License
+
+[MIT](LICENSE)

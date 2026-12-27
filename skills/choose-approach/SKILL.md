@@ -1,6 +1,6 @@
 ---
 name: choose-approach
-description: "Picks the simplest AI approach that meets a measured target and records the decision. Use when someone proposes RAG, an agent, multiple agents or fine-tuning, asks which AI design fits a task, or asks whether a feature needs AI at all."
+description: Picks the simplest AI approach that meets a measured target and records the decision. Use when someone proposes RAG, an agent, multiple agents or fine-tuning and no simpler option has been tested, asks which AI design fits a task, or asks whether a feature needs AI at all.
 ---
 
 # Choose approach

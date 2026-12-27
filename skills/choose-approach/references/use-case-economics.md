@@ -20,13 +20,13 @@ One row per error type:
 - For an irreversible action, the model proposes and a person or fixed rule commits.
 - Ignore a model's stated confidence unless you tuned a cutoff on labelled data. Ramp reports raw scores of 70-80% almost regardless of the case.
 
-## 3. Compute cost per verified success
+## 3. Compute full cost per verified success
 
 ```
 (model + tools + retries + review + escalation + error cost) / verified successes
 ```
 
-Apply the same formula to today's method, including its review and error costs, and compare the two. Where estimates go wrong:
+This is wider than the run cost per successful task (calls, retries, tools) used in release and operation, so never compare the two. Apply the same formula to today's method, including its review and error costs, and compare the two. Where estimates go wrong:
 
 - **Review time.** If checking takes nearly as long as doing, there is no saving. Time a reviewer on real outputs.
 - **Failed and abandoned runs.** They count in the numerator only.
@@ -51,9 +51,9 @@ For low-stakes drafting, skip the three arms and track how much of the output pe
 | Metric | Launch at | Roll back at | Stop the project at | Owner | Action |
 |---|---|---|---|---|---|
 
-The **kill criterion** needs a number and a date, for example: "stop if cost per verified success is still above the manual cost after two weeks of iteration". Early gains mislead: LinkedIn reached about 80% of its target experience in one month, then spent four more trying to pass 95%. Ask whether the feature is useful at the quality you have now.
+The **kill criterion** needs a number and a date, for example: "stop if full cost per verified success is still above the manual cost after two weeks of iteration". Early gains mislead: LinkedIn reached about 80% of its target experience in one month, then spent four more trying to pass 95%. Ask whether the feature is useful at the quality you have now.
 
-**Done when** the decision states the verdict and the dated kill criterion, and its attachment shows today's cost, the priced error table, cost per verified success at two volumes, and thresholds with owners. If you stop before a candidate exists, or the decision is provisional, mark the AI cost "not measured".
+**Done when** the decision states the verdict and the dated kill criterion, and its attachment shows today's cost, the priced error table, full cost per verified success at two volumes, and thresholds with owners. If you stop before a candidate exists, or the decision is provisional, mark the AI cost "not measured".
 
 ## Sources
 

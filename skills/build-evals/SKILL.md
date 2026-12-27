@@ -1,6 +1,6 @@
 ---
 name: build-evals
-description: Builds a runnable eval suite with proven graders, calibrated LLM judges and honest comparisons. Use when adding evals for an LLM feature or agent, writing or validating an LLM judge, building a private agent benchmark, or deciding whether a score difference is real.
+description: Builds a runnable eval suite with proven graders and calibrated LLM judges. Use when writing evals, graders or judges for known or expected failures of an LLM feature or agent, building an agent benchmark, choosing between LLMs or prompts, or deciding whether a score difference is noise.
 ---
 
 # Build evals
@@ -11,7 +11,7 @@ Outcome: a runnable suite whose graders have been shown to pass a known-good out
 
 ## 1. Start from known failures
 
-Look for a failure table, or specific failures the user can name with examples. If there is neither, call `error-analysis` first. Generic helpfulness scores do not substitute for it. Before launch, use failures the user expects and mark them **expected**.
+Look for a failure table, or specific failures the user can name with examples. If there is neither, call `error-analysis` first. Before launch, use failures the user expects and mark them **expected**.
 
 Write down the decision the suite will inform and the smallest change that would alter it.
 
@@ -19,12 +19,12 @@ Write down the decision the suite will inform and the smallest change that would
 
 ## 2. Write the cases
 
-- Aim for 20-50 cases, which finds large regressions only. Use every real failure, then fill gaps with written or synthetic inputs marked as such in the source field. Report the split and replace them as real failures arrive (judgement).
+- Aim for 20-50 cases: finds large regressions only. Use every real failure, then fill gaps with written or synthetic inputs marked as such in the source field. Replace them as real failures arrive (judgement).
 - Give each case a stable ID, its source and a reference output. Keep cases, graders and results in git, whatever tool runs them.
 - Include cases where the behaviour should **not** happen. One-sided suites reward over-triggering.
 - State in the input every name, format and constraint the grader checks. An unstated requirement is a broken case.
 - Keep cases out of the app's own prompt and retrieval examples.
-- Separate **capability** cases (low pass rate now, measure improvement) from **regression** cases (near 100%, catch breakage). A saturated suite cannot show improvement.
+- Separate **capability** cases (low pass rate now, measure improvement) from **regression** cases (near 100%, catch breakage).
 - Call the entry point production uses, not a copy of the prompt, with test accounts, a sandbox or stubbed writes. No case may send, charge or change live data (judgement).
 
 **Done when** every case has an ID, source and reference, and both should-happen and should-not-happen cases exist, and every external write is shown to be stubbed or sandboxed before the first run.

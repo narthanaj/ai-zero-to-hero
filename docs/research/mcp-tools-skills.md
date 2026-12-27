@@ -165,14 +165,14 @@ Non-fork Claude Code subagents start without the conversation history, files alr
 - Rule: Delegate self-contained, verbose or parallel read work, and keep shared-context or iterative work in the main thread. State goal, paths, constraints and return format in the prompt. Commit or pass needed changes before using worktree isolation.
 - Source: https://code.claude.com/docs/en/sub-agents (read 2026-12-26 (undated living doc))
 
-### 22. [strong] [UNVERIFIABLE]
+### 22. [strong] [CONFIRMED]
 
 Claude Code v2.1.277+ reads AGENTS.md natively, but by default only when no CLAUDE.md or CLAUDE.local.md exists in the working directory or above. Adding a CLAUDE.local.md therefore silently stops AGENTS.md from loading. Files over 200 lines may reduce adherence, and @imports do not save context.
 
-**Unverifiable by fact-check, use this instead:** Not disproved; the check was incomplete. The page opened, but only its start was visible, which says Claude can read AGENTS.md 'in place of CLAUDE.md'. Auto mode blocked my search of the saved copy (reason given: Undermining Oversight), and I did not work around it. The version number, the CLAUDE.local.md effect, the 200-line and the @import details are unchecked. Someone should read the AGENTS.md section of that page before relying on this.
+Fact-check note (page opened 2026-12-27): it states v2.1.277 or later; that `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the working directory or above makes Claude read those instead of `AGENTS.md`; that adding a `CLAUDE.local.md` stops `AGENTS.md` loading; that files over 200 lines 'may reduce adherence'; and that `@path` imports do not reduce context. `~/.claude/CLAUDE.md` and `.claude/rules/` do not count. This is the default; the Project instructions setting can load both.
 
 - Rule: For multi-tool repositories keep AGENTS.md canonical, and use a CLAUDE.md containing @AGENTS.md if any Claude-specific or local file exists. Confirm with /memory or /context all.
-- Source: https://code.claude.com/docs/en/memory (read 2026-12-26 (undated living doc))
+- Source: https://code.claude.com/docs/en/memory (read 2026-12-27 (undated living doc))
 
 ### 23. [strong] [not checked]
 
@@ -187,6 +187,13 @@ A study of 98,380 skills from two registries confirmed 157 as malicious (about 0
 
 - Rule: Before installing a third-party skill, read SKILL.md, every script, any ! command injection and allowed-tools. Pin to a commit and re-review on change. Publish your own pack with minimal allowed-tools and no network calls that are not documented.
 - Source: https://arxiv.org/abs/2602.06547 (2026-02)
+
+### 25. [moderate] [CONFIRMED]
+
+In 10 repositories and 124 pull requests, the presence of AGENTS.md was associated with 28.64% lower median runtime and 16.58% fewer output tokens, with comparable task completion behaviour. Only the abstract was read, on 2026-12-27. Treat it as an association, and note that finding 17 reports higher cost with context files.
+
+- Rule: Present the efficiency evidence on instruction files as mixed. Keep a file for its specific facts, not for a promised speed or cost gain.
+- Source: https://arxiv.org/abs/2601.20404 (2026-01, v2 2026-03)
 
 ## Failure modes
 
@@ -298,7 +305,7 @@ Done when: Every instruction has exactly one home; /context all or /memory shows
 - No universal, model-independent tool-count threshold. The 30-50 figure is Anthropic's own statement, and academic results vary by setup.
 - No study found that isolates the effect of tool description quality or length on selection accuracy.
 - A usable test of whether a rules file prevents boundary crossings. The 'Markdown Is Not a Firewall' preprint (arXiv 2611.27112) had a gating error and small samples, so it returned no verdict on that question.
-- The claim that AGENTS.md reduces run time and output tokens (arXiv 2601.20404) appeared only in search results. I did not open the paper, so the cost evidence is marked contested.
+- The full text of the AGENTS.md efficiency paper (arXiv 2601.20404, finding 25). Only its abstract was read, on 2026-12-27, so the cost evidence stays contested.
 - Vulnerability rates of 26-36% for public skills (arXiv 2601.10338, Snyk) appeared only in search results and were not verified at the source.
 - Independent adoption or production-quality evidence for A2A. AGENTS.md's 'over 60k projects' is self-reported by its site.
 - Complete reading of several long pages. Hooks, skills, sub-agents, the A2A specification and SkillsBench were read partly or through an extraction model, so confirm exact wording before quoting. A local text search over saved copies of the fetched pages was blocked by the session's permission check; I left those files alone and re-requested parts of three public pages (Claude Code memory, programmatic tool calling, Claude Code MCP) instead.

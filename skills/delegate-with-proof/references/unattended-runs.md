@@ -23,7 +23,8 @@ Set these outside the prompt, in the harness or a wrapper script. A boundary sta
 - **Turns, wall-clock time and spend**: a hard cap on each. Estimate from the pilot if there is one, and agree the spend with the user.
 - **Repeated failure**: three consecutive errors from one tool, or the same step repeated without change, ends the attempt. Three is practitioner guidance, not a measured threshold.
 - **No progress**: stop after two sessions with no newly passing item (judgement).
-- **Forbidden actions**: deny rules, a sandbox and branch protection. Test each with a harmless attempt and see it refuse. Give the run no production credentials (judgement).
+
+Isolation is separate from these bounds. Run in a container or VM with no real credentials, and call `secure-agent` (its `developer-sandbox.md`) to set it up and prove it. Keep branch protection on the server.
 
 A Stop hook that demands a passing check is useful but not absolute: Claude Code can override it after repeated blocks. See [current-facts.md](current-facts.md). CI and branch protection remain the gate.
 
@@ -32,7 +33,7 @@ A Stop hook that demands a passing check is useful but not absolute: Claude Code
 State must survive a lost context, so keep it on disk:
 
 - a setup script that starts the app from a clean checkout;
-- a JSON item list, each with its check and `"passes": false`; the agent may change only `passes`;
+- a JSON item list, each with its check and `"passes": false`; the check runner sets `passes` after the check succeeds, and the agent cannot edit the checks or the flag. If the harness cannot enforce that, treat the flag as a claim only;
 - a progress log with decisions, failed approaches and the next action.
 
 Every session follows the same loop:
@@ -40,7 +41,7 @@ Every session follows the same loop:
 1. Read the log, item list and git history.
 2. Start the app and run a smoke test. Repair breakage before new work.
 3. Do one item and verify it end to end through the real interface.
-4. Save the evidence, set `passes`, update the log, and commit on the run's own branch.
+4. Run the item's check through the runner, which sets `passes`. Save the evidence, update the log, and commit on the run's own branch.
 
 Get approval for commits on that branch during preflight. Commit before risky shell steps, because Claude Code checkpoints do not restore files changed only by a shell command.
 

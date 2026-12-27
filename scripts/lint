@@ -89,7 +89,12 @@ for d in sorted(p for p in (ROOT / "skills").glob("*") if p.is_dir()):
             if md.name != "current-facts.md" and "## Sources" not in body:
                 errors.append(f"{r}: no Sources section")
         if md.name == "current-facts.md":
-            rows = [l for l in body.splitlines() if l.startswith("|")][2:]
+            lines = body.splitlines()
+            rows = [
+                l for i, l in enumerate(lines)
+                if l.startswith("|") and not re.fullmatch(r"[|\s:-]+", l)
+                and not (i + 1 < len(lines) and re.fullmatch(r"\|[|\s:-]+", lines[i + 1]))
+            ]
             if not rows:
                 errors.append(f"{r}: no fact rows")
             for row in rows:

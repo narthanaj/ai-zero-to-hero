@@ -38,19 +38,9 @@ For high-volume text labels, an LLM can be the first baseline and a small traine
 - Failures that disappear when the input holds only the correct passage, pasted in by hand, whether the fact was missing or buried in a long input. If answers stay wrong, return to the prompt.
 - A full-context prompt that is accurate but still over the cost or latency target with caching on.
 
-Retrieval does not mean a vector index. Choose by corpus:
-
-| Corpus and queries | Start with |
-|---|---|
-| Fits in context, stable, shared by all users | Whole corpus in a cached prompt |
-| Exact identifiers, or files edited during the task | Text search and direct reads |
-| Counts, joins, attribute filters | Database query |
-| Large, stable, paraphrased queries | Index, with lexical search kept available |
-| Multi-hop or whole-corpus synthesis dominates labelled failures | Test a graph against plain retrieval with reranking |
-
-- Anthropic's guide for skipping retrieval is under about 200,000 tokens. Reliability can fall as input grows, so measure the full-context version on your tasks rather than trusting the limit.
+- **Cheaper option first:** if the corpus fits in context, is stable and is shared by all users, put all of it in a cached prompt and measure it on your tasks. Reliability can fall as input grows.
 - Per-user permissions rule out one shared prompt. Record the permission model and the acceptable revocation delay now, since both shape the design.
-- Text search versus embeddings is contested: results flip by domain and harness. Test both on your queries.
+- Retrieval does not mean a vector index. `/build-retrieval` owns the choice between search tools, a database query, keyword, dense and graph: suggest it to the user.
 
 **Would change it:** corpus size, change rate, query type or permission model.
 
@@ -119,8 +109,6 @@ Retrieval does not mean a vector index. Choose by corpus:
 - https://arxiv.org/abs/2604.02460 and https://arxiv.org/abs/2611.17610 (equal-budget comparisons)
 - https://www.anthropic.com/engineering/multi-agent-research-system
 - https://www.anthropic.com/news/contextual-retrieval and https://www.trychroma.com/research/context-rot
-- https://arxiv.org/html/2605.15184 (conversational memory) and https://arxiv.org/html/2608.01507 (repository QA): text search versus embeddings
-- https://arxiv.org/html/2506.06331v2 (graph retrieval and judge bias)
 - https://arxiv.org/abs/2312.05934 and https://arxiv.org/html/2405.05904v3 (tuning and facts)
 - https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/tune-models
 - https://arxiv.org/html/2604.21696v1 and https://arxiv.org/html/2612.08361 (tabular and forecasting)
