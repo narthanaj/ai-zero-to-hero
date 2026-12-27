@@ -245,7 +245,7 @@ Done when: Every line states something not discoverable elsewhere, and a with/wi
 - Results from METR's redesigned productivity experiment: none surfaced.
 - A new 2026 RCT measuring autonomous coding agents' effect on professional developers' speed: none surfaced.
 - The DORA ROI report itself: the landing page is gated, so its figures come from one secondary article.
-- Faros AI 2026 report: the PDF could not be read by the fetch tool, and local text extraction (pdftotext) was blocked by the shell allowlist, so I did not extract it. Search summaries quote large rises in churn, review time and incidents; these are unverified vendor data and excluded from findings.
+- Faros AI 2026 report: the PDF was not read. Search summaries quote large rises in churn, review time and incidents; these are unverified vendor data and excluded from findings.
 - GitClear 2026 'Maintainability Gap': the primary report did not surface. Secondary coverage reports duplication +81% and conflicting refactoring declines (70% vs 82%), so it is excluded from findings.
 - Effect sizes for arXiv 2607.26375, per-model results for arXiv 2610.14766, the full design of arXiv 2602.20206, and Phase 2 statistics for Echoes of AI: only abstracts were read.
 - Per-company and seniority estimates for the three-company Copilot trials: not on the primary page opened.

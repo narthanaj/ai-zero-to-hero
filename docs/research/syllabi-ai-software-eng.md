@@ -220,7 +220,7 @@ Done when: A transcript shows two tools chained on a real prompt, another shows 
 ## Not found or not confirmed
 
 - CS146S weekly lecture list, readings, guest speakers, overall grade weights and AI policy: the site's Syllabus and FAQ tabs did not come through for Fall 2026 or Fall 2025.
-- CS329Z HW1 and HW2 handout contents: the PDFs were not readable by fetch, and pdftotext was blocked by the shell allowlist. Only the READMEs were read, so HW2's task-validity criteria are unknown.
+- CS329Z HW1 and HW2 handout contents: the PDFs were not read. Only the READMEs were read, so HW2's task-validity criteria are unknown.
 - CMU 11-768 grading and later assignments from the official site, which returned only a title. A third-party post dated 2026-09-08 (https://www.heyuan110.com/posts/ai/2026-09-08-cmu-11-768-ai-agents-course/) gives A1 10%, A2 15%, A3 15%, lecture highlights 10%, project 50%; unconfirmed.
 - A current Fall 2026 schedule in the CMU MLiP repo: schedule.md holds dates matching 2025, so it was not used. I did not open the Spring 2027 site.
 - Any Full Stack Deep Learning course after the Spring 2023 LLM Bootcamp. The site does have a September 2026 multiplayer-AI manifesto, whose author discloses a commercial interest.

@@ -11,7 +11,7 @@ Strongest evidence:
 
 Design inference, not tested: default to shipping, ask at most one short prediction at a natural boundary, and record progress only from unaided evidence.
 
-The default plugin-eval gate ignores the with/without delta, so check it separately. The recommended layout, SKILL.md template and eval harness are in skill_candidates. All counts and thresholds marked "proposed" are my judgement. No evals were run. Local Claude Code is 2.1.358.
+The default plugin-eval gate ignores the with/without delta, so check it separately. The recommended layout, SKILL.md template and eval harness are in skill_candidates. All counts and thresholds marked "proposed" are my judgement. No evals were run. The Claude Code version at the time was 2.1.358.
 
 ## Findings
 
@@ -31,7 +31,7 @@ The mattpocock README separates user-invoked skills (typed by the human, orchest
 
 ### 3. [strong] [not checked]
 
-The mattpocock teach SKILL.md is 9,779 bytes, writing-for-agents is 10,886 and wait-what is 396 in the public tree. In the 42 skills installed locally under ~/.agents/skills (mostly but not all from that repo), SKILL.md files run from 157 to 12,623 bytes, average about 4.6 KB, and 24 of 42 set disable-model-invocation. Many skills also carry an agents/openai.yaml file.
+The mattpocock teach SKILL.md is 9,779 bytes, writing-for-agents is 10,886 and wait-what is 396 in the public tree. In a sample of 42 installed skills (mostly but not all from that repo), SKILL.md files run from 157 to 12,623 bytes, average about 4.6 KB, and 24 of 42 set disable-model-invocation. Many skills also carry an agents/openai.yaml file.
 
 - Rule: Proposed budget: aim for 2-6 KB per SKILL.md and treat 10 KB as needing justification. Very small skills that only compose others are fine.
 - Source: https://api.github.com/repos/mattpocock/skills/git/trees/main?recursive=1 (main branch, read 2026-12-26)

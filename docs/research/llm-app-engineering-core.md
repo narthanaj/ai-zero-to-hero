@@ -14,7 +14,7 @@ Memory-written code is probably stale:
 
 In AI SDK, abort and resume conflict, so choose per route. Use fakes and replay on every PR, live contract checks on SDK or model changes, and evals for quality.
 
-Limits: code patterns are assembled from docs and were not run. Most API facts are vendor documentation, some read through a summarizing fetch tool. Testing evidence is mostly small-vendor. An auto-mode block on searching a saved copy of Anthropic's errors page left part of that page unread.
+Limits: code patterns are assembled from docs and were not run. Most API facts are vendor documentation, some read through a summarizing fetch tool. Testing evidence is mostly small-vendor. Part of Anthropic's errors page was not read.
 
 ## Findings
 
@@ -278,7 +278,7 @@ Done when: The unit suite passes with networking disabled and no API key; every 
 
 ## Not found or not confirmed
 
-- Method note: auto mode denied my shell search of a locally saved copy of Anthropic's API errors page, and I did not open that file another way. I later fetched part of the public page again, plus the handle-errors, rate-limits and TypeScript SDK pages. The early part of the errors page (full status list, Retries section) and nearly all of the Anthropic streaming page were not read, so its error-recovery guidance is not covered here.
+- Anthropic's API errors page was read in part, along with the handle-errors, rate-limits and TypeScript SDK pages. The early part of the errors page (full status list, Retries section) and nearly all of the Anthropic streaming page were not read, so its error-recovery guidance is not covered here.
 - Several pages were read through a summarizing fetch tool rather than as raw text, including the OpenAI, Gemini, AI SDK, Pydantic AI and arXiv HTML pages. Check exact wording before quoting.
 - None of the code patterns were executed.
 - Exact current package versions for ai, openai, @anthropic-ai/sdk, @google/genai, pydantic-ai and zod. Pages gave majors or minimums only (AI SDK 7, @google/genai 2.3.0 or later, Anthropic TypeScript SDK 1.0.0 as first on API version 2026-10-21).

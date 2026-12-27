@@ -6,7 +6,7 @@ Predictive ML practice, December 2026. For IID tables under about 100k rows, tab
 
 Resampling for class imbalance harms calibration and does not improve AUROC in logistic models. Keep natural prevalence, calibrate, then set the threshold from costs. Offline gains often fail to become business gains, so gate on randomized tests. Log serving-time features. Treat input drift as a reason to investigate, not to retrain.
 
-Evidence limits: several papers were read as abstracts or partial text. Two recommender PDFs and the original Booking.com paper were unreadable (PDF text extraction was blocked by the shell allowlist), so I omit their numbers. Pages were read through a summarizing fetcher, so check quotations before reusing them verbatim. Shadow-release and feature-store guidance is partly my inference.
+Evidence limits: several papers were read as abstracts or partial text. Two recommender PDFs and the original Booking.com paper were unreadable, so I omit their numbers. Pages were read through a summarizing fetcher, so check quotations before reusing them verbatim. Shadow-release and feature-store guidance is partly my inference.
 
 ## Findings
 
@@ -325,7 +325,7 @@ Done when: The feature match rate meets an agreed tolerance, rollback has been e
 ## Not found or not confirmed
 
 - The live TabArena leaderboard was not opened; rankings come from a third-party June 2026 snapshot that predates TabPFN-3.5 and TabPFN-4.
-- Booking.com's exact offline-to-business correlation: the original PDF was unreadable through the fetcher and local text extraction was blocked by the shell allowlist, so no figure is given.
+- Booking.com's exact offline-to-business correlation: the original PDF was not read, so no figure is given.
 - LinkedIn PAIR (2026) and Jannach's recommender reproducibility paper were unreadable for the same reason; their claims are excluded.
 - The original Krichene and Rendle paper was not opened; its claim is cited through a later abstract.
 - No field study was found that quantifies how often input-drift alerts predict performance loss in production.

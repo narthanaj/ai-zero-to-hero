@@ -215,7 +215,7 @@ Done when: For each stage attempted, the from-scratch component passes tests, th
 ## Not found or not confirmed
 
 - Current CS229 syllabus, grading and project rules: the Summer 2026 documents require Stanford login. The 40% project weight comes from an undated FAQ.
-- CS224n 2026 lecture 6 practical tips: the slide PDF was downloaded but not read, because text extraction was blocked by the shell allowlist; no findings rely on it.
+- CS224n 2026 lecture 6 practical tips: the slide PDF was not read; no findings rely on it.
 - The CS224n 2026 proposal instructions PDF was not located.
 - Titles of MIT 6.390 homework and labs, and Berkeley CS189 homework topics, were not on the pages opened.
 - The 11-785 page is internally inconsistent about whether HW4 is split into P1 and P2, and dated project milestones were not available.

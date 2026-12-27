@@ -1,0 +1,37 @@
+name: A skill did the wrong thing
+description: Bad advice, a skill that did not start, or one that started when it should not. One problem per issue.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove private code, customer data and keys before posting. For a security problem, use the [private form](https://github.com/narthanaj/ai-zero-to-hero/security/advisories/new) instead.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      placeholder: build-evals
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: What you asked
+      description: The prompt, as close to word for word as you can share.
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what you expected
+      description: Quote the part that was wrong. If the advice contradicts a source, link it.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: Pack version or commit, Claude Code version, and model.
+      placeholder: 0.1.0, Claude Code 2.1.358, Opus 5.6
+    validations:
+      required: true

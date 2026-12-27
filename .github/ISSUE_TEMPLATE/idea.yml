@@ -1,0 +1,23 @@
+name: Idea
+description: Improve a skill, or propose a new one.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: failure
+    attributes:
+      label: The failure this would fix
+      description: What went wrong in real work. Ideas that start from an observed failure are the easiest to accept.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What you would change
+      description: For a new skill, say why none of the existing 18 should own it.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Links to a paper, official docs or a first-hand write-up. Leave empty if you have none yet.

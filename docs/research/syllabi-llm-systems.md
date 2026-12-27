@@ -17,7 +17,7 @@ CS336 Spring 2026 sequences five assignments: Basics (tokenizer, Transformer, op
 
 CS336 A3 gives 12 B200-hours of pilot budget to choose a config for a 48 B200-hour run (25% of the main run). Students must submit hyperparameters AND a predicted final validation loss. Queued runs reserve their full max runtime, and timeouts are charged in full.
 
-**Unverifiable by fact-check, use this instead:** I fetched the PDF but could not extract its text: WebFetch returned binary and pdftotext is blocked by the shell allowlist. Only the outline was readable (Constructing Scaling Laws, Training API, /budget, /final_submission). This is a tooling limit, not evidence against the claim. Do not ship these numbers until the PDF is read.
+**Unverifiable by fact-check, use this instead:** The PDF text could not be extracted. Only the outline was readable (Constructing Scaling Laws, Training API, /budget, /final_submission). This is a tooling limit, not evidence against the claim. Do not ship these numbers until the PDF is read.
 
 - Rule: Before an expensive run, set a capped pilot budget, plan the sweep up front, vary model size at several fixed compute levels, take the best run at each, fit a power law, and write down the predicted loss. A large miss means the fit or setup is wrong. The 25% ratio is a course choice, not a universal optimum.
 - Source: https://raw.githubusercontent.com/stanford-cs336/assignment3-scaling/main/cs336_assignment3_scaling.pdf (Spring 2026, v26.0.5)
@@ -33,7 +33,7 @@ CS336 A4 requires annotating 25 raw records before building anything, then check
 
 A4's Gopher-derived rules drop documents with under 50 or over 100,000 words, mean word length outside 3-10 characters, more than 30% of lines ending in an ellipsis, or under 80% of words containing a letter. The supplied English set used a fastText English probability of at least 70%.
 
-**Unverifiable by fact-check, use this instead:** Same PDF extraction limit. The outline confirms only that sections on quality rules and language identification exist. The thresholds were not checked.
+**Unverifiable by fact-check, use this instead:** The PDF text could not be extracted here either. The outline confirms only that sections on quality rules and language identification exist. The thresholds were not checked.
 
 - Rule: Use these as starting filters for English web text only. Re-validate on your own corpus; they can wrongly drop code, tables, short documents and other languages (that last caveat is my inference).
 - Source: https://raw.githubusercontent.com/stanford-cs336/assignment4-data/main/cs336_assignment4_data.pdf (Spring 2026)

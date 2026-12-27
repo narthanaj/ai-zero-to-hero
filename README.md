@@ -1,5 +1,8 @@
 # AI Zero to Hero
 
+[![Check](https://github.com/narthanaj/ai-zero-to-hero/actions/workflows/check.yml/badge.svg)](https://github.com/narthanaj/ai-zero-to-hero/actions/workflows/check.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A pack of 18 agent skills for AI development. It covers two jobs: building AI systems (LLM features, agents, retrieval, models) and building ordinary software with coding agents.
 
 It is for developers who use Claude Code, from beginners who want a guided path to experienced engineers who want a checklist with proof at each step. No language or framework is required. The skills tell Claude to follow what your project already uses.
@@ -19,7 +22,24 @@ Each skill is a short set of steps. Every step ends with a "Done when" condition
 
 ## Install
 
-The target is Claude Code. You need Git and Python 3.
+In Claude Code 2.1.275 or later:
+
+```
+/plugin install ai-zero-to-hero --marketplace narthanaj/ai-zero-to-hero
+```
+
+On older versions, run these two instead:
+
+```
+/plugin marketplace add narthanaj/ai-zero-to-hero
+/plugin install ai-zero-to-hero@ai-zero-to-hero
+```
+
+Then type `/ai-zero-to-hero:ask-ai-hero` and say what you are working on. To learn rather than finish a task, type `/ai-zero-to-hero:learn-ai-dev`. Plugin skills always carry the `ai-zero-to-hero:` prefix; the rest of this page leaves it out.
+
+### Or link a clone
+
+Use this if you want to change the skills. You need Git and Python 3. Choose one method only, because using both makes every skill appear twice.
 
 ```sh
 git clone https://github.com/narthanaj/ai-zero-to-hero.git
@@ -27,12 +47,10 @@ cd ai-zero-to-hero
 scripts/link
 ```
 
-`scripts/link` symlinks each skill into `~/.claude/skills`, so keep the clone where it is. If a skill with the same name already exists there, the script reports a conflict and leaves it alone. Run the script again after pulling an update that adds or removes skills.
+`scripts/link` symlinks each skill into `~/.claude/skills`, so keep the clone where it is. If a skill with the same name already exists there, the script reports a conflict and leaves it alone. Run the script again after pulling an update that adds or removes skills. Linked skills have no prefix: type `/ask-ai-hero`.
 
 - Link somewhere else: `scripts/link --target DIR`
 - Uninstall: `scripts/link --remove` (add the same `--target DIR` if you used one)
-
-Then type `/ask-ai-hero` and say what you are working on. To learn rather than finish a task, type `/learn-ai-dev`.
 
 ## Main flow
 
@@ -116,7 +134,9 @@ Version 0.1.0. Every skill was compared with Claude Code working without the pac
 
 These are small tests of single answers, scored against criteria the author wrote. They say nothing yet about long sessions or real projects.
 
-Contributors should read [AGENTS.md](AGENTS.md) and run `scripts/lint` after every change.
+## Contributing
+
+Issues and pull requests are welcome. The most useful report is a real case where a skill gave bad advice or did not start. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and report security problems privately through [SECURITY.md](SECURITY.md).
 
 ## License
 

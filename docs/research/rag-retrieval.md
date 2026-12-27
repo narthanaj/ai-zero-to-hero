@@ -228,6 +228,6 @@ Done when: Automated tests show cross-tenant queries return no forbidden chunks,
 - A measured corpus size at which RAG overtakes full context on current models. The 200k figure is 2024 vendor guidance.
 - Evidence for a universal chunk size, reranker depth or fusion weight.
 - Controlled evidence on index freshness, such as answer quality versus index lag. Freshness rules here rest on vendor documentation and engineering judgement.
-- Detailed SharePoint permission-sync edge cases in Azure: the page was fetched, but my search of the saved copy was blocked by the auto-mode check, so only the overview page's statement is cited.
+- Detailed SharePoint permission-sync edge cases in Azure: the page was not read, so only the overview page's statement is cited.
 - Primary confirmation of the reported statement that Claude Code tried and dropped a local vector database. I saw it only in search excerpts and left it out of the findings.
 - University course syllabi on RAG: not searched in this pass.

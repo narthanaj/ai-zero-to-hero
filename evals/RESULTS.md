@@ -1,6 +1,6 @@
 # Test results
 
-Run on 2026-12-27 with Claude Code 2.1.358, model `claude-opus-5-6`, judge `claude-sonnet-5-6`. Total cost at list price: about $63.
+Run on 2026-12-27 with Claude Code 2.1.358, model `claude-opus-5-6`, judge `claude-sonnet-5-6`. Total cost at list price: about $65, including the pilot.
 
 ## How to read this
 

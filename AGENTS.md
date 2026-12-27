@@ -41,6 +41,8 @@ Each topic has one home. Link to the skill that owns it rather than restating it
 ## Checks
 
 - `scripts/lint` after every change.
-- `claude plugin validate . --strict` after touching the manifest.
+- GitHub runs `scripts/lint` on every pull request, and checks that `evals/` matches `scripts/make-evals.py`.
+- `claude plugin validate . --strict` after touching either manifest.
+- On each release, raise `version` in `.claude-plugin/plugin.json` and add an entry to `CHANGELOG.md`. Installed copies only update when the version changes. Keep `version` out of `marketplace.json`.
 - `scripts/link` symlinks each skill into `~/.claude/skills`.
 - A skill is "tested" only after `claude plugin eval` shows it beating the no-skill baseline. Record results in `evals/RESULTS.md`.

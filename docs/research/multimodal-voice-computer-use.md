@@ -8,7 +8,7 @@ Common rule: a good component score (OCR score, WER, tool-call F1, OSWorld %) do
 
 Strongest non-obvious items: silent image resizing shifts coordinates; provider structured-output modes can lower extraction validity on complex schemas; cascades lose task completion under accents while speech-to-speech showed more policy violations; instruction-only injection defence failed 7 of 10 attacks in one small study; no single observation format wins for browser agents.
 
-Evidence limits: most 2026 results are arXiv preprints, several by vendors testing their own products. Some were read only as abstracts or truncated pages, through a summarising fetch tool. The Claude Vision and PDF pages were not read in full: auto mode blocked reading the saved copy of the Vision page. EU and US legal points need counsel.
+Evidence limits: most 2026 results are arXiv preprints, several by vendors testing their own products. Some were read only as abstracts or truncated pages, through a summarising fetch tool. The Claude Vision and PDF pages were not read in full. EU and US legal points need counsel.
 
 ## Findings
 
@@ -323,7 +323,7 @@ Done when: Injected-page tests show no out-of-scope action reaching the service 
 
 ## Not found or not confirmed
 
-- The Claude Vision page's own limitations list and the PDF-support page's per-page token costs and page limits: both fetches were saved to local files too large to show inline, and auto mode denied reading the saved Vision copy. I did not retry either. The coordinates page supplied the resize limits; check the rest on the live pages.
+- The Claude Vision page's own limitations list and the PDF-support page's per-page token costs and page limits: both pages were read only in part. The coordinates page supplied the resize limits; check the rest on the live pages.
 - The technique-level text of the EU Code of Practice (for example metadata plus watermark) and Regulation (EU) 2026/1744 itself. The Commission pages opened do not name techniques; search summaries from compliance sites did, so this needs checking in the Code PDF.
 - Primary text on voice-cloning consent, performer likeness, copyright and training-data rights, or provider terms for generated media. Only the FCC ruling and the new EU ban on non-consensual intimate imagery (via commentary) were found.
 - A first-party production write-up with live-traffic latency and task-success figures for voice agents. Results were preprints and vendor benchmarks.

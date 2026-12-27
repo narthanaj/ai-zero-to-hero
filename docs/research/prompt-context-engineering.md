@@ -256,7 +256,7 @@ Done when: The report shows sealed-test gain with an interval across seeds, no r
 
 ## Not found or not confirmed
 
-- Anthropic's main prompting best-practices page: only the opening was seen. The fetch output was saved to a file, and my shell search of that file was denied by the auto mode check, so I did not pursue it. Its current advice on example counts, prefill, long-document placement and tool over-triggering is unverified here.
+- Anthropic's main prompting best-practices page: only the opening was read. Its current advice on example counts, prefill, long-document placement and tool over-triggering is unverified here.
 - Claude's on-demand compaction page: only the opening was seen, so summary-prompt wording, missing-summary handling and usage counting are unverified.
 - The Claude prompt-caching and context-editing pages, and the constraint-loss and deep-research papers, were each read only for their first 100,000 characters.
 - Most pages were read through a summarising fetch tool rather than verbatim; check exact figures and quotes at the source before publishing them.

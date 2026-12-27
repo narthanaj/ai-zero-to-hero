@@ -308,5 +308,5 @@ Done when: Every instruction has exactly one home; /context all or /memory shows
 - The full text of the AGENTS.md efficiency paper (arXiv 2601.20404, finding 25). Only its abstract was read, on 2026-12-27, so the cost evidence stays contested.
 - Vulnerability rates of 26-36% for public skills (arXiv 2601.10338, Snyk) appeared only in search results and were not verified at the source.
 - Independent adoption or production-quality evidence for A2A. AGENTS.md's 'over 60k projects' is self-reported by its site.
-- Complete reading of several long pages. Hooks, skills, sub-agents, the A2A specification and SkillsBench were read partly or through an extraction model, so confirm exact wording before quoting. A local text search over saved copies of the fetched pages was blocked by the session's permission check; I left those files alone and re-requested parts of three public pages (Claude Code memory, programmatic tool calling, Claude Code MCP) instead.
+- Complete reading of several long pages. Hooks, skills, sub-agents, the A2A specification and SkillsBench were read partly or through an extraction model, so confirm exact wording before quoting.
 - Current client support for the Skills over MCP extension beyond Claude Code. The official page says SDK and host support is still being implemented.

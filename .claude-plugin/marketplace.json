@@ -1,0 +1,15 @@
+{
+  "name": "ai-zero-to-hero",
+  "description": "Skills for AI development from zero to expert.",
+  "owner": {
+    "name": "narthanaj",
+    "url": "https://github.com/narthanaj"
+  },
+  "plugins": [
+    {
+      "name": "ai-zero-to-hero",
+      "source": "./",
+      "description": "18 skills for building AI systems, and for building software with AI."
+    }
+  ]
+}

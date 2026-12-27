@@ -1,0 +1,33 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Lint skills
+        run: python3 scripts/lint
+      - name: Test cases match their generator
+        run: |
+          python3 scripts/make-evals.py
+          if [ -n "$(git status --porcelain -- evals)" ]; then
+            git status --short -- evals
+            echo "::error::evals/ does not match scripts/make-evals.py. Edit the script, run it, and commit the result."
+            exit 1
+          fi
