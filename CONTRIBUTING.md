@@ -36,7 +36,7 @@ You may use AI to help. Read the result and check its sources before you open th
 
 ## Tests
 
-The `lint` check runs on every pull request. It costs nothing.
+The `lint` check and the installer tests run on every pull request. They cost nothing. If you change `installer/`, run `node --test` first (Node.js 22 or later).
 
 If you change a skill's description or behaviour, please also run the affected cases. They use your own Claude account and cost money, so set a limit:
 

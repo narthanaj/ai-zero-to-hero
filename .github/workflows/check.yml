@@ -31,3 +31,32 @@ jobs:
             echo "::error::evals/ does not match scripts/make-evals.py. Edit the script, run it, and commit the result."
             exit 1
           fi
+
+  installer:
+    name: installer (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --test
+      - name: Install from the packed file
+        shell: bash
+        run: |
+          npm pack
+          mkdir "$RUNNER_TEMP/try it"
+          tarball="$PWD/$(ls ai-zero-to-hero-*.tgz)"
+          if command -v cygpath > /dev/null; then tarball=$(cygpath -m "$tarball"); fi
+          cd "$RUNNER_TEMP/try it"
+          npx -y --package="$tarball" -- ai-zero-to-hero --agent claude-code,cursor
+          test "$(ls .claude/skills | wc -l)" -eq 19
+          test -f .claude/skills/ask-ai-hero/SKILL.md

@@ -53,6 +53,7 @@ Read the saved result, not the whole earlier conversation. A missing result neve
 - `scripts/lint` after every change. It also checks the links between skills.
 - GitHub runs `scripts/lint` on every pull request, and checks that `evals/` matches `scripts/make-evals.py`.
 - `claude plugin validate . --strict` after touching either manifest.
-- On each release, raise `version` in `.claude-plugin/plugin.json` and add an entry to `CHANGELOG.md`. Installed copies only update when the version changes. Keep `version` out of `marketplace.json`.
+- `node --test` after touching `installer/`. The installer has no dependencies, and must never replace a file it did not write unless the user passes `--force`.
+- On each release, raise `version` in both `package.json` and `.claude-plugin/plugin.json`, and add an entry to `CHANGELOG.md`. Installed copies only update when the version changes. Keep `version` out of `marketplace.json`.
 - `scripts/link` symlinks each skill into `~/.claude/skills`.
 - A skill is "tested" only after `claude plugin eval` shows it beating the no-skill baseline. Record results in `evals/RESULTS.md`.

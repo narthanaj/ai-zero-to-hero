@@ -145,6 +145,10 @@ listed = sorted(pathlib.Path(p).name for p in json.loads(manifest.read_text())["
 if listed != names:
     errors.append(f"plugin.json and skills/ differ: {sorted(set(listed) ^ set(names))}")
 
+versions = {f: json.loads((ROOT / f).read_text())["version"] for f in ("package.json", ".claude-plugin/plugin.json")}
+if len(set(versions.values())) != 1:
+    errors.append(f"versions differ: {versions}")
+
 for w in warnings:
     print("warn ", w)
 for e in errors:
