@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="AI Zero to Hero Skills: 19 agent skills for building AI, and building with AI">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#1b2450"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="72" y="142" font-size="64" font-weight="700" fill="#ffffff">AI Zero to Hero</text>
+    <text x="72" y="194" font-size="27" fill="#c7d2fe">19 agent skills for building AI, and building with AI</text>
+    <text x="72" y="250" font-size="21" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#7dd3fc">npx ai-zero-to-hero@latest</text>
+  </g>
+  <polyline points="820,250 900,218 980,176 1060,122 1130,70" fill="none" stroke="url(#line)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0b1020" stroke="url(#line)" stroke-width="5">
+    <circle cx="820" cy="250" r="9"/>
+    <circle cx="900" cy="218" r="9"/>
+    <circle cx="980" cy="176" r="9"/>
+    <circle cx="1060" cy="122" r="9"/>
+  </g>
+  <circle cx="1130" cy="70" r="15" fill="#a78bfa"/>
+</svg>
