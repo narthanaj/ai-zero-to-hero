@@ -1,6 +1,6 @@
 # llm-app-engineering-core
 
-Collected 2026-12-26. Gap-fill topic: see the fact-check section, if present.
+Collected 2026-12-26. Status shows the fact-check result; "not checked" means the claim was not in the checked sample.
 
 A production LLM call is a multi-outcome operation, not a function returning JSON. Check the stop reason before parsing, validate locally even under strict schemas, and cap retries at one layer.
 
@@ -18,30 +18,38 @@ Limits: code patterns are assembled from docs and were not run. Most API facts a
 
 ## Findings
 
-### 1. [strong] [not checked]
+### 1. [strong] [CONFIRMED]
 
 Anthropic docs: parse JSON output only when stop_reason is end_turn, and a strict tool's input only when it is tool_use. Refusals return HTTP 200 and may not match the schema. Models later than Claude 5.5 can also return schema_enforcement_failed (HTTP 200, billed; a 400 on Bedrock). The SDK does not retry that, and parse() can raise an error that does not name the stop reason.
+
+Fact-check note: All parts are stated on the page. The Bedrock 400 becomes a stream error when streaming. parse() raises only when the JSON is cut short; with no text block, parsed_output is null. Vendor source, authoritative for its own API.
 
 - Rule: Branch on stop_reason before JSON.parse. For schema_enforcement_failed: discard the response, run none of its tool calls, keep it out of history, resend once, then check prompt/schema conflict, then log or route to a person. Use messages.create() plus an explicit check, or catch parse() errors.
 - Source: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting (undated live doc, opened 2026-12-26)
 
-### 2. [strong] [not checked]
+### 2. [strong] [CORRECTED]
 
 Anthropic's schema subset returns 400 for recursive schemas, oneOf, not, minimum/maximum/multipleOf, minItems above 1, other array bounds, and most non-JSON-Schema keywords such as nullable. minLength/maxLength are accepted but not enforced. z.record() or dict fields become objects that can only return {}. The explicit limit is 256 strict tools per request, with a 180 s compile timeout.
+
+**Corrected by fact-check, use this instead:** Recursion returns 400 only via $defs/definitions. A root reference ("$ref": "#") is accepted though unsupported, and can end in schema_enforcement_failed. So acceptance does not prove a schema is non-recursive. The other claims match, including 256 strict tools and the 180 s timeout. The empty-object map conversion is Python/TypeScript; Java and Ruby SDKs raise an error.
 
 - Rule: Use the SDK zod/pydantic helper, which moves unsupported constraints into descriptions and, where it validates responses, checks them client-side. Replace maps with an array of {key,value}, trees with a flat array carrying parent ids, and nullable with a type list including null. Re-check lengths and ranges in code.
 - Source: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules (undated live doc, opened 2026-12-26; differs for Claude 5.5 and earlier)
 
-### 3. [strong] [not checked]
+### 3. [strong] [CORRECTED]
 
 OpenAI strict mode: the root must be an object (no top-level anyOf, e.g. from a discriminated union), every property must be in required, and additionalProperties must be false. allOf, not, if/then/else and dependent* are unsupported. Numeric, string and array bounds plus recursion are supported, except that several bounds are unsupported on fine-tuned models. Documented limits: 10 nesting levels, 5,000 properties, 1,000 enum values.
+
+**Corrected by fact-check, use this instead:** The 5,000-property limit applies separately to the root schema and to each definition, not to the whole schema. The rest matches: object root, all keys required, additionalProperties false, listed unsupported keywords, recursion, bounds, 10 nesting levels, 1,000 enum values per schema, fine-tuned exceptions.
 
 - Rule: Do not assume one schema is portable. Keep a portable core (object root, all keys required, null for absent, additionalProperties false, no recursion, no reliance on bounds), wrap unions in a property, and run a per-provider schema acceptance test in CI.
 - Source: https://developers.openai.com/api/docs/guides/structured-outputs (undated live doc, opened 2026-12-26)
 
-### 4. [strong] [not checked]
+### 4. [strong] [CONFIRMED]
 
 Gemini structured output is now documented on the Interactions API using response_format {type:'text', mime_type:'application/json', schema}. Recursion, minimum/maximum and minItems/maxItems are listed as supported. minLength, maxLength, uniqueItems, contains and allOf are among keywords ignored or not enforced, some silently stripped. Combining with tools is preview for Gemini 3 and 4 series.
+
+Fact-check note: Examples use interactions.create with the stated response_format. Numeric and item bounds and recursion are supported. minLength, maxLength, uniqueItems and contains are stripped without error; allOf is ignored. Tool combination is preview for Gemini 3 and 4. Read through a summarizing fetch.
 
 - Rule: On Gemini, a schema being accepted does not prove a constraint is enforced. Always validate the parsed value with the original Zod or Pydantic schema.
 - Source: https://aistudio.google.com/docs/structured-output (undated live doc, opened 2026-12-26)
@@ -53,9 +61,11 @@ Whether format constraints hurt quality is contested. Tam et al. (2024) report s
 - Rule: Never cite either result as settled. Measure format-on versus format-off on your own task with matched prompts before accepting or rejecting constraints.
 - Source: https://blog.dottxt.ai/say-what-you-mean.html (undated; responds to an August 2024 paper)
 
-### 6. [moderate] [not checked]
+### 6. [moderate] [CONFIRMED]
 
 The Format Tax (2026) found an average change of -3.9 pp from the format prompt versus -1.6 pp from grammar-constrained decoding across six 3B-32B open-weight models. Constrained decoding raised format validity from 55.7% to 92.2% while accuracy went from 57.3% to 55.7%. Answer-then-reformat gained 6.8 pp on average but roughly doubled tokens. Results for four small closed models were mixed.
+
+Fact-check note: All numbers match. Accuracy and validity cover MATH-500, GPQA-Diamond and ZebraLogic with thinking off; freeform accuracy was 61.5%. The paper does not state the denominator for +6.8 pp; its Table 5 is consistent with all 72 comparisons. Preprint; no independent replication checked.
 
 - Rule: For small or self-hosted models on reasoning-heavy tasks, test 'reason freely, then format in a second call'. For extraction and classification, start with one constrained call. Do not extend these numbers to frontier models or to function calling.
 - Source: https://arxiv.org/html/2604.03616v1 (2026-04)
@@ -67,9 +77,11 @@ Structure Tax (AACL-IJCNLP 2026) concludes that schema design drives the loss: r
 - Rule: Order fields evidence or short rationale first, verdict last. On Claude, name it something like 'rationale: brief explanation', never 'chain_of_thought' or 'step by step reasoning', and rely on built-in thinking for the real reasoning.
 - Source: https://arxiv.org/abs/2610.12056v1 (2026-10-08)
 
-### 8. [moderate] [not checked]
+### 8. [moderate] [CONFIRMED]
 
 A hard schema can turn visible format failures into valid but wrong output. In The Constraint Tax, a calendar tool-call task on Qwen 1.5B fell from 91.5% to 48.0% executable accuracy while schema validity was 100% in both modes. The task is synthetic and that result comes from one small model.
+
+Fact-check note: Qwen2.5-1.5B-Instruct: 91.5% versus 48.0% executable accuracy, both modes 100% schema-valid, 200 synthetic examples per mode. 102 of 104 hard-schema errors were wrong durations only, so this is a narrow failure. No other model was tested on this task.
 
 - Rule: Report schema validity, answer correctness and valid-but-wrong rate as separate metrics. A 100% parse rate is never a quality gate.
 - Source: https://arxiv.org/html/2605.26128v1 (2026-05)
@@ -81,37 +93,47 @@ Anthropic: a required but non-nullable field can make Claude invent a value, and
 - Rule: Make every field required and nullable where the input may lack it. End each array item with a short required field. Add test inputs with missing values and with three or more items.
 - Source: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting (undated live doc, opened 2026-12-26)
 
-### 10. [strong] [not checked]
+### 10. [strong] [CONFIRMED]
 
 After a stream starts, HTTP 200 has already been sent, so Anthropic errors arrive as error events and the SDK does not retry. Status-based branches such as RateLimitError do not match them; error.type must be checked. A dropped connection sends no error event at all.
+
+Fact-check note: Page says the 200 is already returned, the SDK does not retry, and branches for a status or one code's class do not catch error events, so check error.type. It also says no error event arrives when the connection drops mid-stream.
 
 - Rule: In stream handlers, branch on err.type (for example overloaded_error), and treat the stream as complete only after a terminal event and stop reason. Test three cases: failure before the stream, an error event mid-stream, and a silent disconnect.
 - Source: https://platform.claude.com/docs/en/api/handle-errors (undated live doc, opened 2026-12-26)
 
-### 11. [strong] [not checked]
+### 11. [strong] [CONFIRMED]
 
 The Anthropic TypeScript SDK defaults to 2 retries (3 attempts) on connection errors, timeouts, 408, 409, 429 and 5xx, with a 10-minute timeout per attempt. For streams, timeout covers only the wait for headers; a separate streamIdleTimeout defaults to 5 minutes. Non-streaming calls with max_tokens above 21,333 throw before sending unless a timeout is set.
+
+Fact-check note: All defaults match. Two caveats for the rule: setting any timeout turns off the 21,333 max_tokens guard, so the advised per-route timeout removes that protection. On Node, fetch has its own 5-minute limit, so raising streamIdleTimeout alone is not enough.
 
 - Rule: Set the timeout explicitly per route and budget worst case as timeout x (maxRetries + 1) plus backoff. For streams, also set an idle limit and an overall AbortSignal deadline. Stream anything above 21,333 max_tokens.
 - Source: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript (undated live doc, opened 2026-12-26 (SDK 1.x era))
 
-### 12. [strong] [not checked]
+### 12. [strong] [CONFIRMED]
 
 Not every 429 is retryable. Anthropic's monthly spend-cap 429 has error_code enforced_spend_limit_reached and no retry-after; ramp_limit_exceeded needs a gradual ramp; a self-set spend limit returns 400. OpenAI likewise returns 429 for billing and spend errors, says to check error.code first, and says never to replay a stream you have begun reading.
+
+Fact-check note: Spend-cap 429 has enforced_spend_limit_reached and no retry-after; ramp_limit_exceeded and the self-set-limit 400 also match. OpenAI's rate-limits guide supports the billing/spend 429, error.code and stream-replay claims. Exception: a Claude Code workspace limit can return 429 with retry-after.
 
 - Rule: Classify as retry (rate limit, overload, connection), ramp down (ramp_limit_exceeded, slow_down), or stop and alert (spend or billing, 400, 401, 403). Honour retry-after, then use bounded backoff with jitter. If the wait exceeds the deadline, fail or defer.
 - Source: https://platform.claude.com/docs/en/api/rate-limits (undated live doc, opened 2026-12-26)
 
-### 13. [strong] [not checked]
+### 13. [strong] [CONFIRMED]
 
 Retries multiply across layers: OpenAI's guide notes that three worker attempts with two SDK retries each can produce nine requests, and that failed requests can still consume per-minute limits. It also says an oversized output-token limit can trigger rate limits, whereas Anthropic says a higher max_tokens has no rate-limit downside.
+
+Fact-check note: Guide says three worker attempts with two SDK retries each can send nine requests, unsuccessful requests can count toward per-minute limits, and too high an output limit can cause rate-limit errors. Anthropic's rate-limits page says higher max_tokens has no rate limit downside.
 
 - Rule: Give exactly one layer ownership of retries; if a job queue retries, set SDK maxRetries to 0. Size max output tokens tightly on OpenAI, and leave generous headroom including thinking tokens on Anthropic.
 - Source: https://developers.openai.com/api/docs/guides/rate-limits (undated live doc, opened 2026-12-26)
 
-### 14. [strong] [not checked]
+### 14. [strong] [CONFIRMED]
 
 In AI SDK, stop() in the browser aborts only the HTTP request. The docs say to pass abortSignal: req.signal to cancel generation, and that on Vercel this needs the Node.js runtime plus supportsCancellation: true per function. They warn that abort breaks stream resumption. The resume guide instead describes a dedicated server stop endpoint, with Redis and a persisted activeStreamId.
+
+Fact-check note: Page supports the req.signal, Node.js runtime, supportsCancellation and abort-versus-resume claims. The separate resume guide (ai-sdk.dev/docs/ai-sdk-ui/chatbot-resume-streams) supports the stop endpoint, Redis and activeStreamId; it says client aborts are treated as disconnects when resumption is enabled.
 
 - Rule: Choose per route: (a) cancellable - forward req.signal and save partials in onAbort; or (b) resumable - do not tie generation to req.signal, persist activeStreamId, and stop through an authenticated endpoint that compares stream ids. Do not combine resume: true with client abort.
 - Source: https://ai-sdk.dev/docs/advanced/stopping-streams (undated live doc, opened 2026-12-26 (AI SDK 7 API names))
@@ -123,16 +145,20 @@ AI SDK persistence docs: send only the last message, load history on the server,
 - Rule: Treat client-sent history as untrusted. Persist the user message and an in-progress status before the model call, and finalize in onEnd. Decide deliberately between consumeStream (finish and save) and abort (stop spending).
 - Source: https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-message-persistence (undated live doc, opened 2026-12-26)
 
-### 16. [strong] [not checked]
+### 16. [strong] [CONFIRMED]
 
 Provider-managed state has different lifetimes. OpenAI response objects are kept 30 days by default, Conversations items are exempt from that limit, all prior tokens in a previous_response_id chain are still billed as input, and top-level instructions do not carry over. Gemini Interactions store by default: 55 days on paid, 1 day on free; tools, system_instruction and generation_config must be resent each turn.
+
+Fact-check note: OpenAI: 30-day default, Conversations exempt, chained input tokens billed, top-level instructions apply per request. A developer message in the first input does persist. Gemini's interactions overview confirms store=true by default, 55 days paid, 1 day free, and the three interaction-scoped parameters.
 
 - Rule: Keep your own database as the system of record and treat provider ids as an optional optimization that can expire. Set store explicitly on every call, resend instructions and tools each turn, and test replay with the provider id removed.
 - Source: https://developers.openai.com/api/docs/guides/conversation-state (undated live doc, opened 2026-12-26; Gemini facts from https://aistudio.google.com/docs/interactions-overview)
 
-### 17. [strong] [not checked]
+### 17. [strong] [CONFIRMED]
 
 AI SDK 7 requires Node 22+ and is ESM-only. Changes include stepCountIs to isStepCount, system to instructions (deprecated alias), onFinish to onEnd, fullStream to stream, experimental_output to output, and result.toUIMessageStreamResponse() to toUIMessageStream plus createUIMessageStreamResponse. System messages inside messages are rejected by default, and usage now covers all steps. Docs route structured output through generateText with Output.object.
+
+Fact-check note: All renames match. Breakage differs: experimental_output is removed, while system, onFinish, fullStream and toUIMessageStreamResponse still work as deprecated. System messages can be re-enabled with allowSystemInMessages. The structured-data page confirms generateText with Output.object and that structured output counts as a step.
 
 - Rule: Read the installed ai version in package.json before writing code. On v7, use the new names, run npx @ai-sdk/codemod v7 and review its diff. Count structured output as a step when setting stopWhen, because the default is a single step.
 - Source: https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0 (AI SDK 7; undated page, opened 2026-12-26)

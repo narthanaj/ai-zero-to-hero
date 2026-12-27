@@ -1,0 +1,12 @@
+{
+  "name": "ai-zero-to-hero",
+  "version": "0.1.0",
+  "description": "Skills for AI development from zero to expert: building AI systems, and building software with AI.",
+  "license": "MIT",
+  "keywords": ["ai-engineering", "llm", "agents", "evals", "rag", "machine-learning", "skills"],
+  "skills": [
+    "./skills/choose-approach",
+    "./skills/build-evals",
+    "./skills/delegate-with-proof"
+  ]
+}

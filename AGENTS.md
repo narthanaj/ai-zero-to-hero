@@ -4,16 +4,19 @@ A pack of 18 agent skills for AI development: building AI systems, and building 
 
 ## Authoring standard
 
-**Evidence.** Every rule a strong model would not follow by default traces to a finding in `docs/research/`. Where a finding is marked CORRECTED, use the corrected wording. Leave out UNVERIFIABLE claims. Label a threshold with no source "(judgement)". Where sources conflict (see `docs/research/_contradictions.md`), say so in one clause or leave the claim out. A number appears only when it changes a decision, with its purpose beside it.
+**Evidence.** Every rule a strong model would not follow by default traces to a finding in `docs/research/`. Where a finding is marked CORRECTED, use the corrected wording. Leave out UNVERIFIABLE claims. A "not checked" finding may support a rule, but leave out its numbers unless you open the source yourself and it agrees. Label a threshold with no source "(judgement)". Standard formulas need no finding, only a named method. Run any tool command you did not take from a finding or official docs before shipping it. Where sources conflict (see `docs/research/_contradictions.md`), say so in one clause or leave the claim out. A number appears only when it changes a decision, with its purpose beside it.
 
 **Shape of `SKILL.md`**, 2 to 6 KB:
 
 1. Frontmatter: `name` (same as the folder), `description` (at most 300 characters), and `disable-model-invocation: true` for user-invoked skills. Optional: `argument-hint`.
 2. One or two sentences: the outcome, and the failure this skill prevents.
-3. Numbered steps. Each ends with **Done when**, a condition someone else could check.
-4. Decision rules and known failures, placed beside the step they affect.
-5. **Teach**: one prediction question tied to the decision this skill turns on, and the moment to reveal the answer.
-6. Pointers to `references/*.md`, each stating when to open it.
+3. **A short path**: one or two sentences saying when the full steps are not worth it, what to do instead, and which steps are skipped.
+4. Numbered steps. Each ends with **Done when**, a condition another person could verify (they need not perform it). It must be reachable on every path the skill allows, including "skipped, with a reason" and "could not run". An early exit names the step it goes to.
+5. Decision rules and known failures, placed beside the step they affect.
+6. **Teach**: one prediction question tied to the decision this skill turns on, and the moment to reveal the answer.
+7. Pointers to `references/*.md`, each stating when to open it. Anything a reference asks for must be producible at that step and have a place in the skill's output.
+
+**Live systems.** A step that runs the user's real system, spends money, or changes shared state says how to sandbox, stub or cap it, and asks the user before anything that cannot be undone.
 
 **Descriptions.** Model-invoked: say what it does, then "Use when" with one trigger per distinct case. User-invoked: one plain line for the human.
 

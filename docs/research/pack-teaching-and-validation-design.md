@@ -1,6 +1,6 @@
 # pack-teaching-and-validation-design
 
-Collected 2026-12-26. Gap-fill topic: see the fact-check section, if present.
+Collected 2026-12-26. Status shows the fact-check result; "not checked" means the claim was not in the checked sample.
 
 Recommendation: one git repo that is also a valid Claude Code plugin, with 16-18 compact skills. Make about 7-8 model-invoked and the rest user-invoked behind one router. Symlink it for daily use and evaluate it with `claude plugin eval`.
 
@@ -50,65 +50,83 @@ ADR 0002 ships only promoted skills through an explicit skills array in plugin.j
 - Rule: Keep drafts out of the published manifest and list promoted skills explicitly. Do not use a symlink farm as the cross-agent distribution format.
 - Source: https://raw.githubusercontent.com/mattpocock/skills/main/.agents/adr/0002-ship-as-a-claude-code-plugin.md (updates through 2026-10)
 
-### 6. [strong] [not checked]
+### 6. [strong] [CONFIRMED]
 
 In Claude Code, the skill listing always includes every name, but its character budget is 1% of the model's context window. On overflow, descriptions of the least-invoked skills are dropped first. Combined description plus when_to_use is cut at 1,536 characters. Both are configurable (skillListingBudgetFraction, skillListingMaxDescChars). disable-model-invocation: true removes the description from context.
+
+Fact-check note: Docs state that every name is always listed, the budget is 1% of the context window, least-invoked descriptions drop first, and the cap is 1,536 characters. Both settings exist. With disable-model-invocation: true, the description is not in context.
 
 - Rule: New, rarely used pack skills lose their descriptions first, so budget for the user's whole installed set. Proposed: at most 8 model-invoked skills with descriptions of 300 characters or less. Check /doctor and /context after install.
 - Source: https://code.claude.com/docs/en/skills.md (read 2026-12-26; local version 2.1.358)
 
-### 7. [strong] [not checked]
+### 7. [strong] [CONFIRMED]
 
 Limits differ by surface. The Agent Skills spec caps name at 64 characters and description at 1,024, recommends under 5,000 tokens and 500 lines for SKILL.md, and wants references one level deep. Claude Code accepts extra fields such as disable-model-invocation and argument-hint, but claude.ai uploads and the Skills API reject them with an error.
+
+Fact-check note: The spec confirms 64/1,024 characters, under 5,000 tokens, 500 lines and one-level references. The upload rejection is not in the cited spec. It is in Claude Code's skills.md: claude.ai and the Skills API accept only six fields and hard-error on others. Add that citation.
 
 - Rule: Lint to the stricter limits: description at most 1,024 characters and directory name equal to name. Declare Claude Code as the target, and have a build step strip its extra fields if the pack is uploaded elsewhere.
 - Source: https://agentskills.io/specification.md (read 2026-12-26)
 
-### 8. [strong] [not checked]
+### 8. [strong] [CONFIRMED]
 
 Claude Code ignores unrecognised frontmatter fields silently. Malformed YAML still loads the body but with empty metadata, so /name works while automatic matching fails. After compaction it re-attaches only the first 5,000 tokens of each invoked skill, within a shared 25,000-token budget, most recent first.
+
+Fact-check note: Docs state that unrecognized fields are ignored without an error, and that malformed YAML loads the body with empty metadata, so /name still works. After compaction, the first 5,000 tokens per skill are re-attached within a shared 25,000, most recent first.
 
 - Rule: Add a frontmatter linter with a field allowlist, because manual /name testing hides a broken description. Put completion criteria and standing rules near the top, and persist workflow state to a file.
 - Source: https://code.claude.com/docs/en/skills.md (read 2026-12-26)
 
-### 9. [strong] [not checked]
+### 9. [strong] [CONFIRMED]
 
 A personal or project skill directory may be a symlink; Claude Code reads the target and loads it once even if several locations point to it. Marketplace plugins behave differently: links inside the plugin are preserved, links elsewhere in the same marketplace are copied in, and links outside it are skipped. Plugins installed from a local path keep only links that resolve inside the plugin.
+
+Fact-check note: host-marketplace.md supports all the plugin symlink rules as worded. The personal/project symlink and load-once claim is in skills.md, not the cited page, so add that citation.
 
 - Rule: Symlink each skill directory from the repo into ~/.claude/skills. Never link from a skill to files outside the repo. Duplicate-target loading is safe, but a symlink plus a plugin copy is still two installs.
 - Source: https://code.claude.com/docs/en/plugins/host-marketplace.md (read 2026-12-26)
 
-### 10. [strong] [not checked]
+### 10. [strong] [CONFIRMED]
 
 A plugin's manifest version takes precedence over the commit SHA. If version stays fixed, users keep the cached copy however many commits are pushed. A plugin from a marketplace added by local path loads in place and picks up edits at session start or /reload-plugins.
+
+Fact-check note: Manifest version comes first, and a pinned version keeps users on the cached copy however many commits are pushed. Relative-path plugins in a locally added marketplace load in place, with edits applied at session start or /reload-plugins. To track commits, omit version from the marketplace entry as well as the manifest.
 
 - Rule: Either omit version so users track commits, or bump it in every release and fail CI when skills changed without a bump. Use a local-path marketplace during development.
 - Source: https://code.claude.com/docs/en/plugins/loading.md (read 2026-12-26)
 
-### 11. [strong] [not checked]
+### 11. [strong] [CONFIRMED]
 
 The plugin manifest supports `engines` (Claude Code v2.1.323+) for a minimum version, but v2.0.15 through v2.1.75 reject a manifest containing it. `claude plugin validate` reports an error for plugin names starting with claude- or anthropic-.
+
+Fact-check note: The engines requirement (v2.1.323+) and the v2.0.15 to v2.1.75 rejection match. The name rule is broader than stated: anthropics- and cc-plugin- prefixes, some exact names (e.g. claude-code), and 'official' beside claude/anthropic also error.
 
 - Rule: Pick a name without those prefixes. Run `claude plugin validate --strict` in CI, and add engines only if those old versions need no support.
 - Source: https://code.claude.com/docs/en/plugins-reference.md (read 2026-12-26)
 
-### 12. [moderate] [not checked]
+### 12. [moderate] [CONFIRMED]
 
 SkillsBench v4 (87 tasks, 18 configurations, 3 trials) found curated skills raised mean pass rate from 33.9% to 50.5%. Gains were +19.0 pp for compact, +21.5 standard, +14.5 detailed and +0.7 comprehensive skills. Tasks with 4 or more skills gained +10.1 pp versus +18-19 for 1-3. Software engineering gained +11.6 pp, and 13 of 87 tasks got worse. The length and count splits are observational, and the authors note some gain may come from extra context.
+
+Fact-check note: All figures match v4 (14 Jun 2026). Missing caveat: the comprehensive bucket has only 5 of 87 tasks (compact 22, standard 22, detailed 38), so +0.7 pp is weak evidence. The authors nevertheless call these splits 'design ablations'. They do say length-matched baselines are still needed.
 
 - Rule: Prefer compact procedures over exhaustive guides. Design flows so 1-3 skills are active per task. Test for harm as well as benefit.
 - Source: https://arxiv.org/html/2602.12670v4 (2026-06-14)
 
-### 13. [moderate] [not checked]
+### 13. [moderate] [CONFIRMED]
 
 In the same benchmark, skills written by the solving model itself scored 8.1 to 11.5 pp below no skill in the three configurations tested, partly because of confidently wrong content.
+
+Fact-check note: Deficits are -8.1, -11.3 and -11.5 pp. Confidently wrong content is one of four audited mechanisms; others include packs going unused and authoring displacing task work. The Claude Code arm also used a different effort level (max vs high) from its baseline.
 
 - Rule: Do not ship a generated skill on plausibility. Require an opened source for each non-obvious rule, human review, and a positive paired result. This tested in-task self-generation, not researched authoring, so treat it as a warning rather than a prediction.
 - Source: https://arxiv.org/html/2602.12670v4 (2026-06-14)
 
-### 14. [strong] [not checked]
+### 14. [strong] [CONFIRMED]
 
 `claude plugin eval` (v2.1.269+) runs each case three times with the plugin and three times without, in isolated sessions. The default threshold is 1.0 on the with-plugin score only. The delta is reported but never affects the exit code. regex, tool_used, tool_order and file_exists graders are free; llm and baseline graders call a judge.
+
+Fact-check note: Docs confirm v2.1.269+, three runs per arm, default threshold 1.0, and a delta that never changes the exit code. The four named graders cost no judge calls. Each llm or baseline grader makes three judge calls per run, which matters for budgeting.
 
 - Rule: Budget six sessions per case plus judge calls. Parse results.json and fail separately on aggregates.meanDelta or a negative case delta. Pin both models, set --max-cost-usd, and exclude partial runs. Prefer free graders.
 - Source: https://code.claude.com/docs/en/plugin-evals.md (read 2026-12-26)
@@ -127,23 +145,29 @@ Output-eval guidance is to start with 2-3 cases, run each with and without the s
 - Rule: Record quality delta, token delta and time delta together. Use the previous version as baseline when revising a skill, and no skill as baseline when deciding whether it deserves to exist.
 - Source: https://agentskills.io/skill-creation/evaluating-skills.md (read 2026-12-26)
 
-### 17. [moderate] [not checked]
+### 17. [moderate] [CONFIRMED]
 
 In a randomized study of developers learning an unfamiliar async library (n=52), the AI group scored 4.15 points lower on a 27-point quiz (d=0.738, p=0.010), with the widest gap on debugging and no significant time difference. Patterns that kept asking conceptual questions scored 65-86% versus 24-39% for delegation-type patterns, but those groups had 2-7 people and were not randomized. The study used a chat tool, one task and about an hour.
+
+Fact-check note: v3 (23 Nov 2026, 'Corrected numerical issues') gives n=52, a 4.15-point gap on 27 points, d=0.738, p=0.01, and no significant time difference. Pattern scores are 65-86% vs 24-39%, with groups of 2-7. The debugging gap comes from exploratory, non-pre-registered analysis.
 
 - Rule: When the user wants to learn, have them explain or debug something without help, rather than only reading generated code. Prioritise debugging checks. Do not quote the pattern results as causal.
 - Source: https://arxiv.org/html/2601.20245v3 (v3 2026-11-23)
 
-### 18. [moderate] [not checked]
+### 18. [moderate] [CONFIRMED]
 
 In a field experiment with nearly 1,000 Turkish high-school maths students, a plain GPT chat raised assisted practice by 48% but lowered unaided exam results by 17%. A hint-giving tutor raised practice by 127% with exam results about equal to control. AI users were over-optimistic about their learning.
+
+Fact-check note: Wharton's summary and the PNAS paper (PMC12232635) both support 48%, 17%, 127% and a tutor exam result indistinguishable from control. The paper carries a correction (PMC12403119) whose content I could not read; check it before quoting figures.
 
 - Rule: Never record mastery from assisted output or self-report; use an unaided check. Offer hints before answers in learning mode, and claim only that this limits harm. Transfer to professional developers is an inference.
 - Source: https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education/ (2024-08-27)
 
-### 19. [contested] [not checked]
+### 19. [contested] [CORRECTED]
 
 A maths meta-analysis (55 studies, 181 effects) found worked examples helped by g=0.48, but pairing them with self-explanation prompts did worse than examples alone. A separate meta-analysis abstract reports practice testing beat restudy and all other comparison conditions.
+
+**Corrected by fact-check, use this instead:** The ERIC abstract supports 55 studies, 181 effects, g=0.48 and the negative self-explanation moderator. That is a between-study moderator result, not proof that adding prompts causes harm. The practice-testing claim is not in the cited source and has no citation; add one or drop it.
 
 - Rule: Do not stack techniques. Give a novice a worked example first; at a later encounter leave one step for them and ask for recall. Keep self-explanation prompts optional and short. Fading itself is not established by this evidence.
 - Source: https://eric.ed.gov/?id=EJ1364058 (2023-03)
