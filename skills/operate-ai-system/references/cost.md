@@ -31,7 +31,7 @@ A jump usually fits one of these:
 
 ## 3. Repair the prompt cache
 
-Caching fails silently, so find the release where cached tokens fell and compare the prefix before and after it. For prompt order, breakpoints and cache tests, suggest `/ship-llm-feature`. For session affinity across deployments, or separating tenants' caches when self-hosting, suggest `/serve-model`.
+Caching fails silently, so find the release where cached tokens fell and compare the prefix before and after it. For prompt order, breakpoints and cache tests, call `engineer-context`. For session affinity across deployments, or separating tenants' caches when self-hosting, suggest `/serve-model`.
 
 Watch the token-weighted hit rate, not the share of requests with a hit:
 
@@ -46,7 +46,7 @@ Caching pays only when reads outweigh the write premium. For one prefix sent n t
 In rough order of risk to quality (judgement):
 
 1. Move work nobody is waiting for (evals, backfills, bulk labelling) to a batch API. Handle expired items by resubmitting them.
-2. Trim tool output and unused tools. Fetch large content by reference.
+2. Shrink context, tool output and unused tools: call `engineer-context`.
 3. Replace a model call with code where the rule can be stated.
 4. Lower effort or cap output length on routes whose evals hold. A tight cap can truncate, so watch stop reasons.
 5. Route easy cases to a cheaper model. Score both models on the same tasks and compare run cost per successful task.

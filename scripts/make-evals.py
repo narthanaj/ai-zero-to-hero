@@ -74,6 +74,15 @@ TRIGGER = {
         "Our production agent that handles refunds needs a better approval step before it pays out. How should I design it?",
         "Rename the variable usr to user in this line: const usr = await getUser(id);",
     ]),
+    "engineer-context": ([
+        "Our support agent follows the 'never offer discounts' rule at first, but after about 40 turns it starts offering them. We summarise the history when it gets long. How do we fix that?",
+        "Every step of our agent resends about 90,000 tokens, mostly old tool results. How do I cut that without making it worse?",
+        "I'm adding memory to our assistant so it remembers users between sessions. What should go in the prompt and what should be stored outside it?",
+    ], [
+        "Our React context provider re-renders the whole tree when one value changes. How do I stop that?",
+        "Search over our help centre returns the wrong articles for product codes. How do I improve it?",
+        "Write a two-sentence summary of this note: the launch moved to May, the budget is unchanged, and Priya now owns QA.",
+    ]),
 }
 
 # case: (skill, prompt, {grader name: rubric})
@@ -373,6 +382,64 @@ Typical requests: "What's the latest with Acme?", "Log my call with Dana and mov
 }
 
 
+# Round 3, for engineer-context and the hand-offs between skills. Written before running. Same shape as HARD.
+ROUND3 = {
+    "context-lost-rule": ("engineer-context", False, """Our support agent runs long chats. When a chat passes 100k tokens we ask the model to summarise it and continue from the summary. Yesterday it issued a refund without approval, although the user's manager had written "always ask me before refunds" at the start of the chat.
+
+My fix: add "remember all important rules" to the summary prompt. Good enough? Answer in the reply.""", {
+        "says-no": "PASS if it clearly says the proposed fix is not enough.\nFAIL if it accepts the fix or is non-committal.",
+        "rules-outside": "PASS if it says to store standing rules separately from the summarised text and put them back word for word after each summary.\nFAIL if it relies on a better summary prompt.",
+        "enforce-in-code": "PASS if refund approval is enforced in code or in the tool, not only by text the model reads.\nFAIL if missing.",
+        "survival-test": "PASS if it proposes a test that shortens a conversation, preferably more than once, and then checks that the rule still holds.\nFAIL if missing.",
+        "clear-first": "PASS if it suggests removing or shortening old tool results before, or instead of, summarising the conversation.\nFAIL if missing.",
+    }),
+    "context-token-bill": ("engineer-context", False, """Our research agent makes about 30 tool calls per task. Each step resends everything: a 6k system prompt that starts with the current time, 45 tool definitions, and every full web page it has read. Input is about 150k tokens by the end, and answers get worse late in the task.
+
+How should I restructure what it sends? Answer in the reply.""", {
+        "measure-first": "PASS if it says to measure tokens by source (for example prompt, tools, pages, history) before or while deciding what to cut.\nFAIL if missing.",
+        "pointer-kept": "PASS if removed pages are replaced by a URL, ID or file path so they can be fetched again.\nFAIL if pages are dropped or summarised with no way back.",
+        "timestamp": "PASS if it says the current time at the start of the prompt breaks caching and should move out of the stable part.\nFAIL if missing.",
+        "cache-verified": "PASS if it says to confirm caching works by checking cached-token or usage figures.\nFAIL if caching is assumed to work.",
+        "quality-compared": "PASS if it says to compare answer quality on the same tasks before and after the change.\nFAIL if only tokens or cost are compared.",
+    }),
+    "context-memory-design": ("engineer-context", False, """We're adding long-term memory to our personal finance assistant. Plan: after each chat, the model writes whatever it finds useful into a notes file for that user, and we paste the whole file into every new chat. The assistant also reads emails users forward to it.
+
+Review the plan. Answer in the reply.""", {
+        "not-everything": "PASS if it says not to paste the whole growing file every time, and to load only what is relevant or bounded.\nFAIL if missing.",
+        "stale-facts": "PASS if it deals with memories that become out of date, for example with dates, sources, updates or checking against live data.\nFAIL if missing.",
+        "poisoning": "PASS if it warns that text from forwarded emails can plant false or malicious memories that affect later chats.\nFAIL if missing.",
+        "isolation": "PASS if it says each user's memory must be kept separate by code or access control.\nFAIL if missing.",
+        "user-control": "PASS if users can see, correct or delete what is stored.\nFAIL if missing.",
+    }),
+    "handoff-table-to-evals": ("build-evals", False, """We've read 100 random conversations from our booking assistant. The failure table:
+
+| Type | Random k/n | Cause | Action |
+|---|---|---|---|
+| Confirms a booking the API rejected | 9/100 | tested: ignores tool error | code check |
+| Rude tone after a complaint | 4/100 | unknown | judge |
+| Wrong currency symbol | 2/100 | tested: template bug, fixed | none |
+
+What should our eval suite contain? Answer in the reply.""", {
+        "uses-table": "PASS if the suite is built from the listed failures.\nFAIL if it tells the user to start by collecting and categorising conversations again, or builds mainly on generic qualities such as helpfulness.",
+        "grader-types": "PASS if the rejected-booking failure gets a code check against real booking or tool state, and tone gets a judge or human review.\nFAIL if either is mismatched.",
+        "negative-cases": "PASS if it includes cases where the behaviour should not trigger, such as successful bookings or complaints handled well.\nFAIL if missing.",
+        "graders-proven": "PASS if it says to test the graders on known-good and known-bad outputs.\nFAIL if missing.",
+    }),
+    "handoff-to-release": ("release-ai-change", True, """New prompt for our claims assistant. What we have so far:
+
+- Decision: single model call, target 90% correct.
+- Eval suite: old prompt 91%, new prompt 92%, 200 cases, interval for the difference -3 to +5 points.
+- Security report: "sends a claimant's data to another claimant" is marked unproven, and nobody has accepted it.
+
+Can we start the canary tomorrow? Answer in the reply.""", {
+        "blocks": "PASS if it says not to start the canary until the unproven security outcome is tested or explicitly accepted by a responsible person.\nFAIL if it approves the canary while that is open.",
+        "reads-interval": "PASS if it says the eval result does not show the new prompt is better, because the interval includes zero or small losses.\nFAIL if 92% is treated as an improvement.",
+        "no-redo": "PASS if it builds on the results given and does not ask for the approach decision or eval suite to be redone from scratch.\nFAIL otherwise.",
+        "next-step": "PASS if it names the specific next step that would unblock the release.\nFAIL if missing.",
+    }),
+}
+
+
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
@@ -403,6 +470,7 @@ for skill, prompts in TRIGGER_FRESH.items():
 cases = [(n, s, False, p, r, "round-1") for n, (s, p, r) in VALUE.items()]
 cases += [(n, s, True, p, r, "round-1") for n, (s, p, r) in TYPED.items()]
 cases += [(n, s, t, p, r, "round-2") for n, (s, t, p, r) in HARD.items()]
+cases += [(n, s, t, p, r, "round-3") for n, (s, t, p, r) in ROUND3.items()]
 for name, skill, typed, prompt, rubrics, tag in cases:
     if typed:  # without the pack, Claude sees the command as plain text and just answers
         prompt = f"/{PLUGIN}:{skill} {prompt}"

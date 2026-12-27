@@ -34,7 +34,7 @@ Read the scripts before running them. Stub anything that reaches a shared databa
 
 ## 3. Cut the instruction file
 
-Tell the user the evidence is mixed. In one controlled study (Python only, one run per task), instruction files did not significantly change task success, and raised cost by about 20%. [Another](https://arxiv.org/abs/2601.20404) (124 pull requests) linked `AGENTS.md` to shorter runs and fewer output tokens. Keep a file for its specific facts.
+The evidence is mixed. In one controlled study (Python only, one run per task), instruction files did not significantly change task success, and raised cost by about 20%. [Another](https://arxiv.org/abs/2601.20404) (124 pull requests) linked `AGENTS.md` to shorter runs and fewer output tokens. Keep it for specific facts.
 
 Ask of every line: **could the agent find this in the repo, and would it actually look?** If both are yes, propose removing it. Check the rest against the code, since agents tend to follow a stale file over the code.
 
@@ -44,7 +44,7 @@ Ask of every line: **could the agent find this in the repo, and would it actuall
 | Traps: misleading code, legacy paths not to copy | Generic advice |
 | Off-repo decisions, with the reason; anything corrected twice | Rules a linter already enforces; unedited `/init` output |
 
-Ask about a line you cannot explain; it may record an incident. Move path-specific rules to `.claude/rules/` with `paths:`, and occasional procedures to a skill.
+Ask about lines you cannot explain; they may record incidents. Move path-specific rules to `.claude/rules/` with `paths:`, and occasional procedures to a skill.
 
 Write direct commands with a reason, not "if X, then Y" or "never X without Y", which were followed less often in one test.
 
@@ -84,8 +84,8 @@ Ask before changing hooks, permissions, CI or branch protection.
 
 **Done when** the report gives the check's command and exit codes, file lines before and after, each guard's test results, and everything not run or unenforced with its reason.
 
-Afterwards, change an instruction in the same commit as its convention, and add lines only after repeated mistakes. To hand work to agents here, call `delegate-with-proof`.
+Change an instruction in the same commit as its convention, and add lines only after repeated mistakes. To hand over a task, call `delegate-with-proof`; for a migration or upgrade, suggest `/maintain-with-agents`.
 
 ## Teach
 
-Just before showing the step 3 diff, ask once: "Which line in your file helps agents most, and could they have found it without you?" Reveal the two-question result for that line. Skip it on "just ship".
+Just before showing the step 3 diff, ask once: "Which line in your file helps agents most, and could they have found it without you?" Then reveal that line's result. Skip on "just ship".

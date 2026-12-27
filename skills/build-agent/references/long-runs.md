@@ -1,6 +1,6 @@
 # Long runs
 
-Open when a run spans sessions, or its context will approach the window. This covers agents you build. For an unattended coding run, call `delegate-with-proof`.
+Open when a run spans sessions. This covers agents you build. For an unattended coding run, call `delegate-with-proof`.
 
 ## Keep state outside the context
 
@@ -14,22 +14,12 @@ Open when a run spans sessions, or its context will approach the window. This co
 
 The context is a working copy rebuilt from these. Only code that has run the check may set an item to passing (judgement). The agent cannot edit or delete checks.
 
-## Shrink the context in this order
+## Keep the context small
 
-1. **Bound tool output** at the source.
-2. **Clear old tool results**, leaving a marker and the ID needed to fetch each again. In one coding-agent study this halved cost compared with leaving the context unmanaged, and matched summarising on solve rate. Clear in large batches, because each clear invalidates the prompt cache.
-3. **Summarise an old prefix** only when clearing is not enough. Keep the system and task messages verbatim, plus at least the latest complete action with all its results. Never separate a tool call from its result.
-4. **Send separable reading to a subagent** that returns a short result.
+Call `engineer-context` to choose what stays in the window, clear old results, use compaction and prove that rules survive it. For the agent itself:
 
-Use the provider's compaction before writing your own; see [current-facts.md](current-facts.md). A custom prompt may replace the default completely, so name everything to keep: objective, constraints, files and IDs, edits, results, failed approaches, open problems, next action. Tune it to lose nothing first, and to be short second.
-
-## Rules must survive compaction
-
-In one test, compactors kept 17% of side constraints on average. In another, policy violations went from 0% to 30% after compaction.
-
-- When the user states a standing rule, save it to the registry. After every compaction, append the registry verbatim.
-- Restating a rule reduces violations but does not end them. Enforce destructive-action rules in tool code.
-- Text from tools or web pages can steer the summariser into dropping a rule. Never let that text write to the registry (judgement).
+- Append the constraint registry word for word after every compaction.
+- Enforce destructive-action rules in tool code, because restating a rule does not end violations.
 
 ## Resume
 
@@ -51,18 +41,15 @@ Beside each part (reset, evaluator, planner, reminder), record the model weaknes
 
 ## Tests
 
-1. Plant facts and constraints, compact at least three times, then probe each one. Every constraint is present verbatim; every missed fact can be looked up.
-2. Confirm compaction fired, the context shrank, and the task still passes compared with a run without compaction.
-3. After compaction, have a scripted model attempt a forbidden action. Code refuses it.
-4. Kill the process and, separately, the sandbox. A fresh process finds the next item from stored state alone.
+1. If the context is ever shortened, run the survival test from `engineer-context`.
+2. Kill the process and, separately, the sandbox. A fresh process finds the next item from stored state alone.
 
-**Done when** all four pass, or each one skipped has a reason.
+**Done when** both pass, or each one skipped has a reason.
 
 ## Sources
 
 - https://arxiv.org/html/2608.11242v2
 - https://arxiv.org/abs/2606.22528
-- https://arxiv.org/abs/2508.21433
 - https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
 - https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents
 - https://www.anthropic.com/engineering/harness-design-long-running-apps
@@ -71,5 +58,3 @@ Beside each part (reset, evaluator, planner, reminder), record the model weaknes
 - https://raw.githubusercontent.com/cmu-agents/assignment-1/main/ASSIGNMENT.md
 - https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus
 - https://arxiv.org/html/2503.13657v3
-- https://platform.claude.com/docs/en/build-with-claude/compaction
-- https://platform.claude.com/docs/en/build-with-claude/context-editing

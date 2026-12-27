@@ -13,7 +13,7 @@ Outcome: the user knows the **one** skill to use next and why. This prevents sta
 
 ## 1. Place the user
 
-Read the request and the conversation. If a repo is open, glance at it for what already exists: a decision file, a failure table, evals, a live deployment. Do not start the work itself.
+Read the request and the conversation. If a repo is open, glance at it for what already exists: a decision, failure table, eval suite, security report, data or run record, live deployment. Do not start the work itself.
 
 If two rows still fit and the choice changes the answer, ask **one** question about the user's situation, such as "Is this live with users yet?" Otherwise ask nothing. If the answer leaves it open, pick the earlier skill in the flow and state your assumption.
 
@@ -35,14 +35,15 @@ choose-approach
   -> back to error-analysis
 ```
 
-People can join at any point. `secure-agent` comes earlier when an agent is about to get real credentials, untrusted content or write access.
+People can join at any point. `engineer-context` fits wherever the input grows too large. `secure-agent` comes earlier when an agent is about to get real credentials, untrusted content or write access.
 
 | Situation | Skill |
 |---|---|
 | Has an idea, or a design nobody has tested against something simpler | `choose-approach` |
 | One model call or a coded workflow is enough; build and deploy it | `/ship-llm-feature` |
 | Answers must come from a document collection, or search is failing | `/build-retrieval` |
-| The model must choose its own steps, or an agent loops, loses state or repeats actions | `build-agent` |
+| The model must choose its own steps, or an agent loops, loses work after a restart or repeats actions | `build-agent` |
+| Forgets rules or facts in long sessions, fills its window, or resends the same text | `engineer-context` |
 | Outputs are bad and nobody knows why | `error-analysis` |
 | Failures are known; needs tests, a judge or a trustworthy comparison | `build-evals` |
 | Untrusted input, new tools or secrets; sandboxing a coding agent; vetting a package or MCP server | `secure-agent` |

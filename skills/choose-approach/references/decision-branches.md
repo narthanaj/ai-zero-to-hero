@@ -27,7 +27,7 @@ For high-volume text labels, an LLM can be the first baseline and a small traine
 **Stay here when** failures shrink with clearer instructions, examples, structured output, or a split into two calls.
 
 - Test one stronger model before adding architecture. If it passes, weigh its price against building and maintaining the alternative.
-- If the right information was in the input and the answer was still wrong, rerun with only the relevant passage. If that fixes it, the input is too long: go to [retrieval](#retrieval). If it is still wrong, fix the prompt or model.
+- If the right information was in the input and the answer was still wrong, rerun with only the relevant passage. If that fixes it, the rest is distracting: call `engineer-context`. If it is still wrong, fix the prompt or model.
 
 **Move on when** a fair revision leaves the same failure label dominant.
 
@@ -35,7 +35,7 @@ For high-volume text labels, an LLM can be the first baseline and a small traine
 
 **Evidence needed**, either one:
 
-- Failures that disappear when the input holds only the correct passage, pasted in by hand, whether the fact was missing or buried in a long input. If answers stay wrong, return to the prompt.
+- Failures where the fact was missing, and that disappear when the correct passage is pasted in by hand. If it was present but buried, call `engineer-context`. If still wrong, fix the prompt.
 - A full-context prompt that is accurate but still over the cost or latency target with caching on.
 
 - **Cheaper option first:** if the corpus fits in context, is stable and is shared by all users, put all of it in a cached prompt and measure it on your tasks. Reliability can fall as input grows.

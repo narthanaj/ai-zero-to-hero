@@ -1,15 +1,15 @@
 ---
 name: build-agent
-description: Designs and builds an LLM agent with bounded loops, usable tools, durable state and safe retries. Use when an agent has been chosen and needs building or restructuring, when designing its tools or an MCP server, or when long runs lose state, break at compaction or repeat side effects.
+description: Designs and builds an LLM agent with bounded loops, usable tools, durable state and safe retries. Use when an agent has been chosen and needs building or restructuring, when designing its tools or an MCP server, or when long runs lose state, fail to resume or repeat side effects.
 ---
 
 # Build agent
 
-Outcome: one agent that finishes checkable tasks, stops when it cannot, and performs each external action once even when killed and resumed. This prevents lost state and duplicate side effects.
+Outcome: one agent that finishes checkable tasks, stops when it cannot, and performs each external action once, even if killed and resumed. This prevents lost state and duplicate side effects.
 
-If nobody has shown that a single call or a coded workflow falls short, call `choose-approach` first. If the user has already decided, name the simpler option in one sentence, then build theirs.
+With no decision showing that a single call or coded workflow falls short, call `choose-approach` first. If the user has already decided, name the simpler option in one sentence, then build theirs.
 
-**Short path.** For a read-only agent that finishes in one session and one context window, skip step 2 and the crash tests. Step 5 still applies if it reads untrusted content or holds real credentials. For one tool change or bug, go to the step that owns it, then run the matching checks in step 6. Add step 2 if it adds or alters a write, and step 5 if it adds a write, a credential or untrusted content.
+**Short path.** For a read-only agent that finishes in one session and one context window, skip step 2 and the crash tests. Step 5 still applies if it reads untrusted content or holds real credentials. For one tool change or bug, go to the step that owns it, then run the matching checks in step 6. Add step 2 if it touches a write, and step 5 if it adds a write, credential or untrusted content.
 
 ## 1. Fix the shape
 
@@ -46,15 +46,15 @@ Open [durability.md](references/durability.md) if any write is irreversible, a r
 
 In every test from here on, stub external writes or use test accounts, and ask the user before any test touches a live system.
 
-- Name a tool for a user's task, not an API endpoint. Merge calls that are always chained.
+- Name a tool for a user's task, not an API endpoint. Merge chained calls. For a document search tool, suggest `/build-retrieval`.
 - Put constraints in the schema (enums, required fields), and say where each ID comes from.
 - Return only needed fields, with readable names beside IDs. When truncating, say how to narrow the request.
 - Return failures to the model as results: what was wrong, a valid example, and one of retry, wait or do not retry.
 - Answer every parallel call. Run at most one state-changing call per batch and reject the rest recoverably: they were chosen against old state.
 
-Open [tools-and-mcp.md](references/tools-and-mcp.md) before writing an MCP server, passing about 10 tools, or fixing wrong tool choices. Do not write an MCP server from memory: the protocol changed in 2026.
+Open [tools-and-mcp.md](references/tools-and-mcp.md) before writing an MCP server, passing about 10 tools, or fixing wrong tool choices. The MCP protocol changed in 2026: do not write from memory.
 
-**Done when** every tool has a tested success and a tested failure whose message tells the model what to do next, or is listed as "could not run" with the reason.
+**Done when** every tool has a tested success and a tested failure whose message tells the model what to do next, or is listed as "could not run" with why.
 
 ## 4. Bound the loop
 
@@ -64,7 +64,7 @@ Open [tools-and-mcp.md](references/tools-and-mcp.md) before writing an MCP serve
 - End every run with one named outcome: done, blocked, limit reached or needs a person.
 - Keep failed actions in the context. Log every call, result, token count and stop reason under one run ID.
 
-If work spans sessions or approaches the context limit, open [long-runs.md](references/long-runs.md).
+If work spans sessions, open [long-runs.md](references/long-runs.md). If the agent forgets rules or nears its context limit, call `engineer-context`.
 
 **Done when** a scripted fake model triggers each limit and a false "finished", and each run ends with the right outcome, or the test is listed as "could not run" with the reason.
 
@@ -82,9 +82,9 @@ Use a scripted model first, then real model calls under a spend cap.
 2. If the agent writes: kill it before, during and after each write, resume, and count effects at the receiver. Expect exactly one, or at most one plus an "outcome unknown" report where the design stops as unknown. For an unprotected write, report the count.
 3. If it pauses or spans sessions: restart the process during the pause, and resume an old session.
 4. Run realistic multi-step tasks several times each. Grade the final state, not the closing message. Call `build-evals` for the suite.
-5. Read the transcripts, including passes. If causes are unclear, call `error-analysis`.
+5. Read the transcripts, including passes. If unclear, call `error-analysis`.
 
-Report passes per task and trial, cost and each test result. Suggest `/release-ai-change` to the user before rollout.
+Report passes per task and trial, cost and each test result. Suggest `/release-ai-change` before rollout, then `/operate-ai-system`.
 
 **Done when** every applicable test has a result or is listed as "could not run" with the reason.
 
@@ -92,4 +92,4 @@ Before relying on a provider limit, beta header or MCP revision, check [current-
 
 ## Teach
 
-After the design is agreed, ask once: "The process dies just after the payment succeeds but before that is saved. What happens on resume?" Reveal the answer with the kill test in step 6. For a read-only agent, ask instead what stops a search that never succeeds, and reveal it with the limit test in step 4. Skipping is free; "just ship" means do not ask.
+After the design is agreed, ask once: "The process dies just after the payment succeeds but before that is saved. What happens on resume?" Reveal it with the kill test in step 6. For a read-only agent, ask what stops a search that never succeeds, and reveal it in step 4. Skip on "just ship".

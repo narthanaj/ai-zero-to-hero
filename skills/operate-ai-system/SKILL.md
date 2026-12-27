@@ -19,7 +19,7 @@ Work read-only on production until the user approves a change. Ask before anythi
 
 ## 1. Establish what can be seen today
 
-Find every model call, including retries, sub-agents, scheduled jobs and gateway routes. Then pull a recent request and try to answer: which versions served it, which path it took, what it cost, and how the user reacted.
+Start from the release record, if one exists. Find every model call, including retries, sub-agents, scheduled jobs and gateway routes. Then pull a recent request and try to answer: which versions served it, which path it took, what it cost, and how the user reacted.
 
 **Done when** there is a list of call sites, and each question is marked answerable or a gap.
 
@@ -65,7 +65,7 @@ An alert is not a limit. Enforce run-wide caps on attempts, turns, tokens and mo
 Skip this step if neither is a problem. Otherwise attribute before optimising: split by route, release and call type.
 
 - **Cost**: open [cost.md](references/cost.md). Judge by run cost per successful task, since a cheaper model that needs retries can cost more.
-- **Latency**: split p50 and p99 into queue, retrieval, time to first token, generation, tools and retries. Many sequential turns need fewer turns or parallel tools; slow first tokens point to prompt size, cache misses or queueing. For your own GPUs, suggest `/serve-model`.
+- **Latency**: split p50 and p99 into queue, retrieval, time to first token, generation, tools and retries. Many sequential turns need fewer turns or parallel tools; slow first tokens point to prompt size, cache misses or queueing. If the context itself is too large, call `engineer-context`. For your own GPUs, suggest `/serve-model`.
 
 Change one thing at a time and re-run the evals. Suggest `/release-ai-change` for the rollout, because a cost fix is also a quality change.
 
@@ -73,11 +73,11 @@ Change one thing at a time and re-run the evals. Suggest `/release-ai-change` fo
 
 ## Report
 
-Give the user: what is now visible, evidence for each check above, limits in force, before and after figures, and what remains unobserved.
+Give the user an **operations report**: what is now visible, evidence for each check above, limits in force, before and after figures, and what remains unobserved.
 
 ## Teach
 
-Outside incidents only, just before showing the step 2 token check, ask once: "If you add up the tokens on every span in this trace, will you get the bill?" Reveal the answer with the reconciled figures. Skipping is free; on "just ship", do not ask.
+Outside incidents only, just before showing the step 2 token check, ask once: "If you add up the tokens on every span in this trace, will you get the bill?" Reveal the answer with the reconciled figures. Skipping is free; on "just ship", ask nothing.
 
 ## Facts that change
 

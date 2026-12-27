@@ -9,12 +9,12 @@ disable-model-invocation: true
 
 Outcome: one deployed LLM feature where every way the call can end has a tested result. This prevents a stale-SDK demo that treats a refusal as a JSON bug.
 
-For a throwaway prototype, do only step 1's docs lookup and step 3's check order, run three real inputs, and stop. For a small change, do the docs lookup if a provider call changes, then only the steps the change touches, then rerun the step 5 tests. Skip the rest, and deploy only if asked.
+For a throwaway prototype, do step 1's docs lookup and step 3's check order, run three real inputs, and stop. For a small change, do the docs lookup if a provider call changes, then only the steps the change touches, then rerun the step 5 tests. Skip the rest, and deploy only if asked.
 
 ## 1. Fix the contract and look up the SDK
 
-1. Write the input, output, user, worst wrong answer, deadline and cost limit per request.
-2. If nobody has decided that one model call is enough, call `choose-approach`. If the model must choose its own steps, call `build-agent`. If it needs a searchable corpus, suggest `/build-retrieval`.
+1. Reuse any earlier decision. Write the input, output, user, worst wrong answer, deadline and cost limit per request.
+2. No decision for one model call? Call `choose-approach`. If the model must choose its own steps, call `build-agent`. If it needs a searchable corpus, suggest `/build-retrieval`.
 3. Read the installed SDK version from the lockfile, then open the official docs for that version. Take model ID, output format, stop reasons and error types from them, not memory. Search existing code for the stale names in [current-facts.md](references/current-facts.md).
 
 **Done when** the contract is written and each planned provider call has a doc URL matching the installed version.
@@ -53,9 +53,9 @@ Log request id, model, prompt version, stop reason, token usage including cached
 
 ## 4. Write the prompt and check quality
 
-Say what to return if the answer is missing. Open [prompts-and-caching.md](references/prompts-and-caching.md) when the prompt is long, reused at volume, or has conflicting rules.
+Say what to return if the answer is missing. Open [prompts-and-caching.md](references/prompts-and-caching.md) when the prompt is long, reused or has conflicting rules. If chat history or retrieved text crowds the window, call `engineer-context`.
 
-Agree the spend with the user, then run about 20 real inputs (judgement), some empty, hostile, very long or unanswerable. Read every output. Call `build-evals` if errors are costly or a score will gate releases, and `error-analysis` if failures are unclear or too many to read.
+Agree the spend with the user, then run about 20 real inputs (judgement), some empty, hostile, very long or unanswerable. Read every output. Call `build-evals` if errors are costly or a score will gate releases, and `error-analysis` if failures are unclear.
 
 **Done when** one of these is recorded:
 
@@ -84,8 +84,8 @@ Ask the user, then deploy to a preview and smoke-test its URL with a real input 
 - Controls: unauthenticated, over-rate and oversized requests are rejected before any model call, the off switch works, and the spend limit is set or reported as outstanding. Mark any that do not apply, with why.
 - Smoke test: the URL returns a valid result, the truncation shows its designed state, and both log lines have request id, stop reason and usage. If you cannot deploy or the user declines, run it locally and report "not deployed". With no live calls, run it locally against the fake and report "not deployed, not live-tested".
 
-Report the URL, test results, quality counts, worst-case time, cost and what was not checked. Suggest `/release-ai-change` for rollout and `/operate-ai-system` for monitoring.
+Report the URL, tests, quality counts, worst-case time, cost and what was not checked. Suggest `/release-ai-change` for rollout and `/operate-ai-system` for monitoring.
 
 ## Teach
 
-Just before the step 5 tests, ask once: "The provider returns HTTP 200 and the text will not parse. Name three causes. Which one is worth resending unchanged?" Reveal with the results: refused (no), truncated (only with more room), schema failure (once). Skipping is free; on "just ship", do not ask.
+Just before the step 5 tests, ask once: "The provider returns HTTP 200 and the text will not parse. Name three causes. Which is worth resending?" Reveal: refused (no), truncated (only with more room), schema failure (once). On "just ship", skip it.

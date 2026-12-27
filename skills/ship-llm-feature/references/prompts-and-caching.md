@@ -1,6 +1,6 @@
 # Prompts and caching
 
-Open when a prompt is long, reused at volume, or has conflicting rules.
+Open when a prompt is long, reused at volume, or has conflicting rules. For long sessions, history or memory, call `engineer-context`.
 
 ## Structure
 
@@ -32,7 +32,7 @@ Worth doing when a long prefix repeats within the cache lifetime; compare the wr
 - Keep timestamps, request ids, user names and unstable JSON key order out of the prefix.
 - Keep the tool list and its order fixed for a session. Restrict tools through the provider's tool-choice setting, and check what that setting does to the cache: on Claude it invalidates cached messages but not tools or system.
 - **Claude**: put the breakpoint on the last block that is identical across requests, not on the new message. The lookback is limited, so add a second breakpoint when one turn can add many blocks. Total input is `cache_read_input_tokens + cache_creation_input_tokens + input_tokens`; `input_tokens` alone under-reports.
-- **OpenAI**: on GPT-6.2 and later, top-level instructions are always billed uncached, so put static instructions in a developer message at the start of input. Changing the output format or reasoning effort can break the cache.
+- **OpenAI**: some models bill top-level instructions uncached. If the live page says so, put static ones in a developer message at the start of input. Changing the output format or reasoning effort can break the cache.
 - Before parallel requests on Claude, wait for the first response to start, or every one misses.
 
 Misses are silent, including a prompt below the minimum size. **Check** by sending the same prefix twice and asserting that cached tokens cover it. Keep that as a live contract check.

@@ -3,7 +3,7 @@
 [![Check](https://github.com/narthanaj/ai-zero-to-hero/actions/workflows/check.yml/badge.svg)](https://github.com/narthanaj/ai-zero-to-hero/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A pack of 18 agent skills for AI development. It covers two jobs: building AI systems (LLM features, agents, retrieval, models) and building ordinary software with coding agents.
+A pack of 19 agent skills for AI development. It covers two jobs: building AI systems (LLM features, agents, retrieval, models) and building ordinary software with coding agents.
 
 It is for developers who use Claude Code, from beginners who want a guided path to experienced engineers who want a checklist with proof at each step. No language or framework is required. The skills tell Claude to follow what your project already uses.
 
@@ -12,6 +12,7 @@ It is for developers who use Claude Code, from beginners who want a guided path 
 - Building RAG, an agent or a fine-tune before anything simpler has been shown to fail.
 - Writing metrics and judges for failures nobody has seen, or trusting a grader nobody has tested.
 - Writing LLM code from memory of an old SDK, and treating a refusal or cut-off reply as a JSON bug.
+- Long sessions that forget their rules, and context windows filled because the text fits.
 - Agents that lose state, repeat payments or messages, or rely on a prompt as their security boundary.
 - Releases that cannot be traced to a version or rolled back.
 - Leaked test data, unfair baselines, and noise reported as a gain.
@@ -35,7 +36,7 @@ On older versions, run these two instead:
 /plugin install ai-zero-to-hero@ai-zero-to-hero
 ```
 
-Then type `/ai-zero-to-hero:ask-ai-hero` and say what you are working on. To learn rather than finish a task, type `/ai-zero-to-hero:learn-ai-dev`. Plugin skills always carry the `ai-zero-to-hero:` prefix; the rest of this page leaves it out.
+Then type `/ask-ai-hero` and say what you are working on. To learn rather than finish a task, type `/learn-ai-dev`. If another skill you have uses the same name, type the full form, such as `/ai-zero-to-hero:ask-ai-hero`.
 
 ### Or link a clone
 
@@ -47,7 +48,7 @@ cd ai-zero-to-hero
 scripts/link
 ```
 
-`scripts/link` symlinks each skill into `~/.claude/skills`, so keep the clone where it is. If a skill with the same name already exists there, the script reports a conflict and leaves it alone. Run the script again after pulling an update that adds or removes skills. Linked skills have no prefix: type `/ask-ai-hero`.
+`scripts/link` symlinks each skill into `~/.claude/skills`, so keep the clone where it is. If a skill with the same name already exists there, the script reports a conflict and leaves it alone. Run the script again after pulling an update that adds or removes skills.
 
 - Link somewhere else: `scripts/link --target DIR`
 - Uninstall: `scripts/link --remove` (add the same `--target DIR` if you used one)
@@ -66,12 +67,20 @@ choose-approach
   -> back to error-analysis
 ```
 
-A slash means you type it. Join at any point. Use `secure-agent` earlier if an agent is about to get real credentials, untrusted content or write access.
+A slash means you type it. Join at any point. Use `engineer-context` wherever the input grows too large, and `secure-agent` earlier if an agent is about to get real credentials, untrusted content or write access.
 
 For model work:
 
 - Tuning a language model: `/prepare-dataset`, `/post-train-model`, `/serve-model`, `/release-ai-change`.
 - Predictive model: `/prepare-dataset`, then `run-ml-experiment`.
+
+## How skills hand over
+
+Each skill looks for the result an earlier one left, and leaves its own under a fixed name. If a result is missing, the skill carries on and says so.
+
+- Main flow: decision, failure table, eval suite, context plan, retrieval report, security report, release record, operations report.
+- Model work: data record, run record, serving decision.
+- Coding: proof report.
 
 ## Skills
 
@@ -93,6 +102,7 @@ For model work:
 | **Building AI** | | |
 | [build-retrieval](skills/build-retrieval/SKILL.md) | Builds or fixes document search, starting from the simplest option | You type it |
 | [build-agent](skills/build-agent/SKILL.md) | Builds an agent with limits, durable state and safe retries | Claude can start it |
+| [engineer-context](skills/engineer-context/SKILL.md) | Decides what a model sees at each step, and proves rules survive long sessions | Claude can start it |
 | [prepare-dataset](skills/prepare-dataset/SKILL.md) | Turns raw data into a versioned dataset with leak-checked splits | You type it |
 | [run-ml-experiment](skills/run-ml-experiment/SKILL.md) | Trains and compares models with fair baselines and reruns | Claude can start it |
 | [post-train-model](skills/post-train-model/SKILL.md) | Fine-tunes, reinforces or distils a language model | You type it |
@@ -126,11 +136,13 @@ A sourced rule is not proof that a skill built from it helps.
 
 ## Status
 
-Version 0.1.0. Every skill was compared with Claude Code working without the pack, on one or two questions each, 3 runs per side. The full numbers, misses and limits are in [evals/RESULTS.md](evals/RESULTS.md).
+Version 0.2.0. Every skill was compared with Claude Code working without the pack, on one to three questions each, 3 runs per side. The full numbers, misses and limits are in [evals/RESULTS.md](evals/RESULTS.md).
 
-- **Improved the answers in at least one test (10):** `learn-ai-dev`, `ship-llm-feature`, `prepare-dataset`, `build-agent`, `build-evals`, `delegate-with-proof`, and by small margins that could be chance, `error-analysis`, `maintain-with-agents`, `choose-approach` and `agent-ready-repo`.
+- **Improved the answers in at least one test (11):** `learn-ai-dev`, `ship-llm-feature`, `prepare-dataset`, `build-agent`, `build-evals`, `delegate-with-proof`, and by small margins that could be chance, `engineer-context`, `error-analysis`, `maintain-with-agents`, `choose-approach` and `agent-ready-repo`.
 - **No measured gain (8):** `build-retrieval`, `operate-ai-system`, `post-train-model`, `release-ai-change`, `run-ml-experiment`, `secure-agent`, `serve-model` and `ask-ai-hero`. In most of these tests Claude already met every criterion without the pack.
-- **Starting on their own:** the skills started in 25 of 28 cases where they should, and stayed quiet in all 21 near-misses. If one does not start, type its name.
+- **Starting on their own:** the skills started in 27 of 31 cases where they should, and stayed quiet in all 24 near-misses. If one does not start, type its name.
+
+The new hand-offs between skills showed no measured gain in two tests.
 
 These are small tests of single answers, scored against criteria the author wrote. They say nothing yet about long sessions or real projects.
 

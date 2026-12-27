@@ -21,7 +21,7 @@ Suggest `/prepare-dataset` for raw data and `/post-train-model` for tuning a pre
 
 ## 1. Write the record before the first run
 
-Keep it beside the code. Fill it down to "Cap", marking assumptions:
+Keep it beside the code. Take Split and Prediction moment from the data record if one exists. Fill down to "Cap", marking assumptions:
 
 ```
 Question: one question, and the decision it changes
@@ -51,7 +51,7 @@ Open [compute-planning.md](references/compute-planning.md) before renting hardwa
 - Fit every transform and feature selector inside each training fold.
 - Unless the data record has a shuffled-label score, shuffle training labels before all fitting, on a small model or subset if fitting is costly. A score clearly above chance means leakage. Check future information, duplicates and proxy features by name; this test misses them.
 
-For a neural network, also run the "Prove the loop" checks in [training-checks.md](references/training-checks.md). Fix a failed check before touching any hyperparameter.
+For a neural network, also run the "Prove the loop" checks in [training-checks.md](references/training-checks.md). Fix a failed check before tuning.
 
 **Done when** every applicable check has an observed value and passes. One that cannot run becomes a caveat; if one stays failed, go to step 6 with "cannot tell".
 
@@ -85,18 +85,18 @@ Then decide:
 - **Reject**: the whole interval is below the "Adopt if" line.
 - **Cannot tell**: anything else. Name the missing evidence.
 
-Keep the simpler arm unless the verdict is adopt. Treat a surprise win as suspected leakage: return to step 2.
+Keep the simpler arm unless the verdict is adopt. Suspect leakage in a surprise win: return to step 2.
 
 **Done when** both arms have rerun results and a paired test difference, or the verdict is "cannot tell".
 
 ## 6. Report only what was shown
 
-- Build tables from result files by script. For each number, confirm run, arm, metric, aggregation and split.
-- Report all runs, trial count, how the winner was picked and compute.
-- Limit the claim to what was tested. An offline gain justifies only a live test; suggest `/release-ai-change`.
+- Build tables from result files by script. Check each number's run, metric and split.
+- Report all runs, how the winner was picked and compute.
+- Limit the claim to what was tested. An offline gain justifies only a live test. After "adopt", suggest `/release-ai-change`.
 
 **Done when** the lines this path needs are complete, every reported number names its run, and the verdict follows step 5, the paper contract or the short path taken. An unfinished cutoff or fix is "cannot tell".
 
 ## Teach
 
-Before showing the step 5 reruns, ask once: "The candidate won the search. How much of that gain will survive fresh seeds and splits?" Then reveal both. Skipping is free; on "just ship", ask nothing.
+Before showing the step 5 reruns, ask once: "The candidate won the search. How much of that gain will survive fresh seeds and splits?" Then reveal both. On "just ship", skip it.

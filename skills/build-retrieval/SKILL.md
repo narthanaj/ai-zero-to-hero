@@ -13,7 +13,7 @@ Outcome: the simplest retrieval that meets a target, with each wrong answer trac
 
 ## 1. Profile the corpus and queries
 
-Look in the repo and data first; ask for the rest:
+Look in the repo and data first, including any decision or failure table; ask for the rest:
 
 - Corpus size in tokens, counted, and how often it changes.
 - About 10 (judgement) real queries, enough to see which kinds occur: exact identifier, paraphrase, count or filter, multi-hop. If none exist, write some, marked synthetic.
@@ -35,11 +35,11 @@ If `choose-approach` already ruled out a rung, skip it.
 | Any other corpus, queries paraphrase the text | Keyword and dense, each measured alone |
 
 - Regular edits or per-user access also need the sync and in-search filtering in step 6.
-- The 200,000 figure is one vendor's guidance. Long input can be used poorly, so score it.
-- Grep versus embeddings flips by domain. Test both.
+- The 200,000 figure is one vendor's guidance; score it.
+- Grep versus embeddings varies by domain: test both.
 - An agent's search tool returns a location or document ID with each hit.
 
-**Rebuild rule, on every path.** Before a paid whole-corpus run, including re-chunking, prefixes and re-embedding, try a sample, estimate the cost and ask the user. Build beside the live index.
+**Rebuild rule, on every path.** Before a paid whole-corpus run, including re-chunking and re-embedding, try a sample, estimate the cost and ask. Build beside the live index.
 
 **Done when** the chosen rung answers one query end to end, and simpler rungs are rejected with a reason or queued as baselines.
 
@@ -61,9 +61,11 @@ For each wrong answer, take the first row that is true. Log chunk IDs at every s
 | Span missing or garbled in the indexed text | Extraction, freshness | Parser, sync |
 | Span indexed, not among the candidates | First-stage search or filter | Rung, chunking, query, access filter |
 | Among the candidates, not in the final prompt | Rerank, cutoff, truncation | Depth, threshold, context budget |
-| In the final prompt, answer still wrong | Generation | Rerun with only the gold span. Now right: cut distractors. Still wrong: prompt or model |
+| In the final prompt, answer still wrong | Generation | Rerun with only the gold span. Now right: call `engineer-context`. Still wrong: prompt or model, `/ship-llm-feature` |
 
 Count correct answers that lacked the evidence separately. Insufficient context alone is a poor trigger for refusing; add a confidence signal tuned on your labels.
+
+If still unclear, call `error-analysis`.
 
 **Done when** every wrong answer in the set has one stage label.
 
@@ -84,14 +86,14 @@ Change only what the largest group points to, then rerun step 3 on tuning querie
 
 If the corpus changes, access differs between users, or outsiders can write to it, open [freshness-and-access.md](references/freshness-and-access.md). In every case:
 
-- Enforce access inside the search, using identity from the authenticated session, never from model output.
+- Enforce access inside the search, using the authenticated session's identity, never model output.
 - Treat retrieved text as data. If its reader has tools, private data or a way to send data out, call `secure-agent`.
-- Call `build-evals` to score final answers and gate releases. Suggest `/release-ai-change` for rollout.
+- Call `build-evals` to score final answers. Suggest `/release-ai-change` for rollout.
 
-Report: chosen rung, scores on n queries, components kept and rejected, failures by stage, edit, deletion and revocation lag, what would change the choice.
+Leave a **retrieval report**: chosen rung, scores on n queries, components kept and rejected, failures by stage, edit, deletion and revocation lag, what would change the choice.
 
 **Done when** the report is delivered, and each access and freshness test passes, does not apply, or is listed as not run.
 
 ## Teach
 
-Just before revealing the step 4 labels, ask once: "Of the wrong answers, how many had the right evidence in the prompt?" Then show the count per stage. Skipping is free; on "just ship", ask nothing.
+Just before revealing the step 4 labels, ask once: "Of the wrong answers, how many had the right evidence in the prompt?" Then show the counts.

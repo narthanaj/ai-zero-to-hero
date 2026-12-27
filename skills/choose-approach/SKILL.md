@@ -5,7 +5,7 @@ description: Picks the simplest AI approach that meets a measured target and rec
 
 # Choose approach
 
-Produce a short written decision: the simplest approach that meets a measured target, what failed below it, and what would change the decision. This prevents building the design named in the request ("add RAG", "make it an agent") before anything simpler has been shown to fail.
+Outcome: a written **decision**: the simplest approach that meets a measured target, what failed below it, and what would change the decision. This prevents building the design named in the request ("add RAG", "make it an agent") before anything simpler has been shown to fail.
 
 If the user has already decided and wants it built, state the simplest untested alternative in one sentence, then follow their choice.
 
@@ -13,7 +13,7 @@ For a quick question or a cheap, reversible feature, answer in the reply: the si
 
 ## 1. Frame the decision
 
-Look in the repo first: existing rules, prompts, logs, labelled data, evals, traffic. Ask the user only for what you cannot find. Write down:
+Look in the repo first: rules, prompts, logs, a failure table, evals, traffic. Ask the user only for what you cannot find. Write down:
 
 - The task as input, output and who acts on it, plus today's method and its cost.
 - The target: metric, number, latency limit and cost per task. Mark a number you proposed as an assumption.
@@ -51,7 +51,7 @@ Read the failures and label each. Call `error-analysis` if there are too many to
 | Dominant failure | Try next |
 |---|---|
 | Fact missing from the input, private or changing | Retrieval: a query, live search or an index |
-| Right fact was in the input, answer still wrong | Rerun with only the relevant passage. If that fixes it, select context (retrieval). If not: prompt, examples, decomposition or a stronger model |
+| Right fact was in the input, answer still wrong | Rerun with only the relevant passage. If that fixes it, call `engineer-context`. If not: prompt, examples, decomposition or a stronger model |
 | Needs counts, joins or exact filters | Query the database, do not embed the rows |
 | Several steps you can write down | Workflow: code owns the path, the model fills steps |
 | Next step depends on what the last one found | One agent, with a step cap and a real check |
@@ -68,7 +68,7 @@ Rules that override habit:
 
 Open [decision branches](references/decision-branches.md) before moving to retrieval, an agent, multiple agents or fine-tuning: it gives the evidence each needs and the cheaper options inside it. Open [current facts](references/current-facts.md) before recommending a hosted fine-tuning service or pretrained tabular weights, because several have closed or carry licence limits.
 
-**Done when** the chosen approach meets the target on unseen tasks and every simpler one tried has a recorded failure, or you report that nothing met it and offer to narrow the task, add human review, or stop.
+**Done when** the approach meets the target on unseen tasks and each simpler one tried has a recorded failure, it is provisional, or none met it and you offered to narrow the task, add human review, or stop.
 
 ## 5. Write the decision
 
@@ -98,4 +98,4 @@ Then hand on:
 
 ## Teach
 
-Just before revealing the baseline results, ask once: "What will be the single call's most common failure: missing facts, wrong behaviour, or a path it cannot plan?" Then reveal the labelled counts and how the largest one chose the next step. Skipping is free; if the user says "just ship", ask nothing.
+Just before revealing the baseline results, ask once: "What will be the single call's most common failure: missing facts, wrong behaviour, or a path it cannot plan?" Then reveal the labelled counts. Skipping is free; on "just ship", ask nothing.

@@ -36,7 +36,7 @@ A job can need more than one reference. Split the job so that code and infrastru
 
 ## 2. Record the baseline and the inventory
 
-- Save build, type, test and lint results before any edit, including failures that already exist. If nothing covers the code about to change, add characterization tests first.
+- Save build, type, test and lint results before any edit, including failures that already exist. If nothing covers the code about to change, add characterization tests first. If the repo has no single check to run, suggest `/agent-ready-repo`.
 - List every site with search, AST or type tools, not from the model's reading. Include aliases, re-exports, wrappers, generated code, config, scripts, CI and docs. Over-collect, then class each site: migrate, irrelevant, or needs a human.
 - If docs or an instruction file disagree with the code, follow the code and report the mismatch. The exception is a doc that describes this migration.
 
@@ -80,4 +80,4 @@ Not checked: ...
 
 ## Teach
 
-After the pilot plan is agreed, ask once: "Which will hold this job up: the easy bulk, the hard tail, or review?" Reveal the answer with the unit counts from step 4. Skipping is free; "just ship" means do not ask. Ask nothing during an incident.
+After the pilot plan is agreed, ask once: "Which will hold this job up: the easy bulk, the hard tail, or review?" Reveal the answer with the unit counts from step 4. Skipping is free; on "just ship", ask nothing. Ask nothing during an incident.
