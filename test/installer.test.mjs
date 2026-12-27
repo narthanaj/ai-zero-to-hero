@@ -143,7 +143,7 @@ test('a changed line ending is not an edit', (t) => {
   const { cwd, run } = setup(t);
   run(['cursor']);
   const file = at(cwd, '.agents/skills/build-agent/SKILL.md');
-  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replaceAll('\n', '\r\n'));
+  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(/\r?\n/g, '\r\n'));
   assert.deepEqual(actions(run(['cursor'])), ['unchanged']);
 });
 
