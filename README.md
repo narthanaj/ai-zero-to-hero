@@ -1,11 +1,11 @@
-# AI Zero to Hero
+# AI Zero to Hero Skills
 
-[![Check](https://github.com/narthanaj/ai-zero-to-hero/actions/workflows/check.yml/badge.svg)](https://github.com/narthanaj/ai-zero-to-hero/actions/workflows/check.yml)
+[![Check](https://github.com/narthanaj/ai-zero-to-hero-skills/actions/workflows/check.yml/badge.svg)](https://github.com/narthanaj/ai-zero-to-hero-skills/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A pack of 19 agent skills for AI development. It covers two jobs: building AI systems (LLM features, agents, retrieval, models) and building ordinary software with coding agents.
 
-It is for developers who use Claude Code, from beginners who want a guided path to experienced engineers who want a checklist with proof at each step. No language or framework is required. The skills tell Claude to follow what your project already uses.
+It works in Claude Code, Cursor, Codex and GitHub Copilot. It is for everyone from beginners who want a guided path to experienced engineers who want a checklist with proof at each step. No language or framework is required. The skills tell the agent to follow what your project already uses.
 
 ## The failures it targets
 
@@ -23,28 +23,56 @@ Each skill is a short set of steps. Every step ends with a "Done when" condition
 
 ## Install
 
-In Claude Code 2.1.275 or later:
+Choose one method per tool. Using two makes every skill appear twice.
 
-```
-/plugin install ai-zero-to-hero --marketplace narthanaj/ai-zero-to-hero
-```
+### Claude Code
 
-On older versions, run these two instead:
+In your terminal, with Claude Code 2.1.292 or later:
 
-```
-/plugin marketplace add narthanaj/ai-zero-to-hero
-/plugin install ai-zero-to-hero@ai-zero-to-hero
+```sh
+claude plugin install ai-zero-to-hero --marketplace narthanaj/ai-zero-to-hero-skills
 ```
 
-Then type `/ask-ai-hero` and say what you are working on. To learn rather than finish a task, type `/learn-ai-dev`. If another skill you have uses the same name, type the full form, such as `/ai-zero-to-hero:ask-ai-hero`.
+On older versions:
+
+```sh
+claude plugin marketplace add narthanaj/ai-zero-to-hero-skills
+claude plugin install ai-zero-to-hero@ai-zero-to-hero
+```
+
+To update, run `claude plugin update ai-zero-to-hero@ai-zero-to-hero`, then restart Claude Code.
+
+### Cursor, Codex and GitHub Copilot
+
+You need Node.js. Run this in your project and choose your tool when asked:
+
+```sh
+npx skills@latest add narthanaj/ai-zero-to-hero-skills
+```
+
+- Skip the question by adding `-a cursor`, `-a codex` or `-a github-copilot`.
+- Add `-g` to install for all your projects.
+- To update, run `npx skills@latest update`. Run the `add` command again to get new skills.
+- The [installer](https://github.com/vercel-labs/skills) sends anonymous usage data. Set `DISABLE_TELEMETRY=1` to turn that off.
+
+### Start a skill
+
+| Tool | Type | Tested |
+|---|---|---|
+| Claude Code | `/ask-ai-hero` | Yes, see [Status](#status) |
+| Codex | `$ask-ai-hero` | Files checked only, not run in Codex |
+| Cursor | `/ask-ai-hero` | Files checked only, not run in Cursor |
+| GitHub Copilot in VS Code | `/ask-ai-hero` | Files checked only, not run in Copilot |
+
+Then say what you are working on. To learn rather than finish a task, use `learn-ai-dev` instead. In the rest of this page a slash means you type the name; in Codex, type `$` in its place. If another Claude Code skill has the same name, use the full form, such as `/ai-zero-to-hero:ask-ai-hero`.
 
 ### Or link a clone
 
-Use this if you want to change the skills. You need Git and Python 3. Choose one method only, because using both makes every skill appear twice.
+Use this in Claude Code if you want to change the skills. You need Git and Python 3.
 
 ```sh
-git clone https://github.com/narthanaj/ai-zero-to-hero.git
-cd ai-zero-to-hero
+git clone https://github.com/narthanaj/ai-zero-to-hero-skills.git
+cd ai-zero-to-hero-skills
 scripts/link
 ```
 
@@ -136,7 +164,7 @@ A sourced rule is not proof that a skill built from it helps.
 
 ## Status
 
-Version 0.2.0. Every skill was compared with Claude Code working without the pack, on one to three questions each, 3 runs per side. The full numbers, misses and limits are in [evals/RESULTS.md](evals/RESULTS.md).
+Version 0.3.0. The tests below ran on 0.1.0 and 0.2.0; 0.3.0 changes installation, not the steps in the skills. Every skill was compared with Claude Code working without the pack, on one to three questions each, 3 runs per side. The full numbers, misses and limits are in [evals/RESULTS.md](evals/RESULTS.md).
 
 - **Improved the answers in at least one test (11):** `learn-ai-dev`, `ship-llm-feature`, `prepare-dataset`, `build-agent`, `build-evals`, `delegate-with-proof`, and by small margins that could be chance, `engineer-context`, `error-analysis`, `maintain-with-agents`, `choose-approach` and `agent-ready-repo`.
 - **No measured gain (8):** `build-retrieval`, `operate-ai-system`, `post-train-model`, `release-ai-change`, `run-ml-experiment`, `secure-agent`, `serve-model` and `ask-ai-hero`. In most of these tests Claude already met every criterion without the pack.

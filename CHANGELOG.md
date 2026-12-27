@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 (2026-12-27)
+
+- Install in Cursor, Codex and GitHub Copilot with `npx skills@latest add narthanaj/ai-zero-to-hero-skills`.
+- In Codex, the 11 skills meant to be typed no longer start by themselves.
+- The repository is now `ai-zero-to-hero-skills`. Old links redirect, and the plugin is still called `ai-zero-to-hero`.
+
 ## 0.2.0 (2026-12-27)
 
 - New skill, `engineer-context`: decides what a model sees at each step, and proves that rules survive long sessions. Small gains in 2 of 3 tests, which could be chance.

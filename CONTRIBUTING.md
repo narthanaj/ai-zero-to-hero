@@ -6,10 +6,10 @@ Thanks for helping. The most useful contribution is a real case where a skill ga
 
 | You have | Do this |
 |---|---|
-| A skill that went wrong | Open a [skill problem](https://github.com/narthanaj/ai-zero-to-hero/issues/new?template=skill-problem.yml) |
+| A skill that went wrong | Open a [skill problem](https://github.com/narthanaj/ai-zero-to-hero-skills/issues/new?template=skill-problem.yml) |
 | A typo, broken link or outdated fact | Open a pull request |
 | A new or changed rule | Open a pull request with its source |
-| A new skill, or a large change | Open an [idea](https://github.com/narthanaj/ai-zero-to-hero/issues/new?template=idea.yml) first, so you don't write something that won't be merged |
+| A new skill, or a large change | Open an [idea](https://github.com/narthanaj/ai-zero-to-hero-skills/issues/new?template=idea.yml) first, so you don't write something that won't be merged |
 | A security problem | Follow [SECURITY.md](SECURITY.md) |
 
 ## Set up

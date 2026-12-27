@@ -21,7 +21,7 @@ If two rows still fit and the choice changes the answer, ask **one** question ab
 
 ## 2. Pick from the map
 
-Names with a slash are started by the user. The others you can call yourself.
+Names with a slash are started by the user. The others you can call yourself. In Codex, tell the user to type `$` instead of the slash.
 
 ### Main flow: building an AI feature or agent
 

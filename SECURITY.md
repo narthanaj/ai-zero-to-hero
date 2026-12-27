@@ -2,7 +2,7 @@
 
 ## Report a problem privately
 
-Use GitHub's [private report form](https://github.com/narthanaj/ai-zero-to-hero/security/advisories/new). Please do not open a public issue or pull request for it.
+Use GitHub's [private report form](https://github.com/narthanaj/ai-zero-to-hero-skills/security/advisories/new). Please do not open a public issue or pull request for it.
 
 Include the skill or script, how to reproduce the problem, and what could go wrong.
 
@@ -16,7 +16,7 @@ Skills are instructions that an AI agent follows on your machine, so harmful tex
 - Text that could make an agent act against its user.
 - A flaw in `scripts/` or the GitHub workflow.
 
-Advice that is wrong but not dangerous is a normal [issue](https://github.com/narthanaj/ai-zero-to-hero/issues/new/choose). Problems in Claude Code itself go to Anthropic.
+Advice that is wrong but not dangerous is a normal [issue](https://github.com/narthanaj/ai-zero-to-hero-skills/issues/new/choose). Problems in Claude Code itself go to Anthropic.
 
 ## Supported versions
 
