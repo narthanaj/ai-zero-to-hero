@@ -1,0 +1,19 @@
+{
+  "name": "ai-zero-to-hero",
+  "version": "0.4.0",
+  "description": "Installs the AI Zero to Hero skills in Claude Code, Cursor, Codex, Copilot and other AI coding tools",
+  "license": "MIT",
+  "author": "narthanaj (https://github.com/narthanaj)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/narthanaj/ai-zero-to-hero-skills.git"
+  },
+  "homepage": "https://github.com/narthanaj/ai-zero-to-hero-skills#readme",
+  "bugs": "https://github.com/narthanaj/ai-zero-to-hero-skills/issues",
+  "keywords": ["agent-skills", "skills", "claude-code", "cursor", "codex", "copilot", "ai-engineering", "installer"],
+  "type": "module",
+  "bin": { "ai-zero-to-hero": "installer/start.mjs" },
+  "files": ["installer", "skills", "THIRD_PARTY.md"],
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" }
+}

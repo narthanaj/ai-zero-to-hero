@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 (2026-12-28)
+
+- New installer for npm, with no dependencies and no telemetry. It finds your AI tools, asks what to install, and can update, list and remove.
+- It leaves skills you edited, or that came from elsewhere, alone. `--force` replaces them after saving a backup.
+
 ## 0.3.0 (2026-12-27)
 
 - Install in Cursor, Codex and GitHub Copilot with `npx skills@latest add narthanaj/ai-zero-to-hero-skills`.
